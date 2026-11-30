@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Catalog</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f5f7; color: #20252b; font: 15px/1.5 Arial, sans-serif; }
+  main { max-width: 1100px; margin: auto; padding: 24px 16px; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  h2 { margin: 0 0 16px; font-size: 22px; }
+  h3 { margin: 12px 0 6px; font-size: 17px; }
+  p { margin: 8px 0; }
+  label { display: block; margin-bottom: 4px; font-size: 13px; }
+  input, select, button { font: inherit; padding: 9px 10px; border: 1px solid #bbc2cb; border-radius: 4px; }
+  input, select { width: 100%; min-width: 0; background: white; color: inherit; }
+  button { cursor: pointer; background: white; color: inherit; }
+  button:hover:not(:disabled) { background: #e9eef7; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: #245dc1; color: white; border-color: #245dc1; }
+  a { color: #245dc1; }
+  :focus-visible { outline: 3px solid #de951d; outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .skip { position: absolute; top: -70px; background: white; padding: 10px; }
+  .skip:focus { top: 8px; }
+  .muted { color: #626c78; font-size: 13px; }
+  .panel { padding: 20px; margin: 20px 0; background: white; border: 1px solid #dce0e6; border-radius: 6px; }
+  .server-row { display: flex; gap: 10px; align-items: end; }
+  .server-row > div { flex: 1; }
+  .server-row button { white-space: nowrap; }
+  .filters { display: grid; grid-template-columns: 2fr 1.5fr 1fr 1fr; gap: 12px; }
+  .actions { display: flex; align-items: end; gap: 8px; flex-wrap: wrap; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .card { background: white; border: 1px solid #dce0e6; border-radius: 6px; overflow: hidden; }
+  .card a { display: block; height: 100%; padding: 14px; color: inherit; text-decoration: none; }
+  .card a:hover h3 { color: #245dc1; text-decoration: underline; }
+  .photo { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: #edf0f3; overflow: hidden; }
+  .card .photo { width: 100%; max-width: 180px; margin: 0 auto; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .fallback { padding: 20px; text-align: center; color: #687381; }
+  .price { font-weight: bold; }
+  .pagination { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 24px 0; }
+  #status { padding: 16px; background: #eaf0fb; border-radius: 4px; margin: 16px 0; }
+  #status.error { background: #fff0ed; color: #8b2d1e; }
+  #retry { margin-left: 12px; }
+  .detail-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px; }
+  .detail-layout .photo { aspect-ratio: 1; }
+  dl { margin: 16px 0; }
+  dl > div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid #e3e6eb; }
+  dt { color: #626c78; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  #description { white-space: pre-line; overflow-wrap: anywhere; }
+  .card h3, #detail-name { overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .filters { grid-template-columns: 1fr 1fr; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .detail-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 450px) { .filters, .grid { grid-template-columns: 1fr; } .server-row { align-items: stretch; flex-direction: column; } .pagination { gap: 10px; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#listing">Skip to products</a>
+<main>
+  <h1>Product Catalog</h1>
+  <p class="muted">Browse products and click a model to see its details.</p>
+
+  <form id="server-form" class="panel" hidden="hidden">
+    <div class="server-row">
+      <div><label for="server">Spring Boot server URL</label><input id="server" type="url" value="http://localhost:8080/" placeholder="http://localhost:8080/" required></div>
+      <button class="primary" type="submit">Load products</button>
+    </div>
+    <p class="muted" hidden="hidden">Start the backend first. For the H2 preview, use http://localhost:18080/.</p>
+  </form>
+
+  <div id="status" role="status" aria-live="polite"><span id="message">Loading products…</span><button id="retry" type="button" hidden>Try again</button></div>
+
+  <section id="listing" aria-labelledby="listing-title">
+    <form id="filters" class="panel filters">
+      <div><label for="keyword">Search name or vendor</label><input id="keyword" type="search" maxlength="70" placeholder="For example, Alpine"></div>
+      <div><label for="productLine">Product line</label><select id="productLine"><option value="">All product lines</option><option>Classic Cars</option><option>Motorcycles</option><option>Planes</option><option>Ships</option><option>Trains</option><option>Trucks and Buses</option><option>Vintage Cars</option></select></div>
+      <div><label for="minPrice">Minimum buy price</label><input id="minPrice" type="number" min="0" step="0.01"></div>
+      <div><label for="maxPrice">Maximum buy price</label><input id="maxPrice" type="number" min="0" step="0.01"></div>
+      <div><label for="minStock">Minimum stock</label><input id="minStock" type="number" min="0" step="1"></div>
+      <div><label for="sort">Sort by</label><select id="sort"><option value="productName:asc">Name A–Z</option><option value="buyPrice:asc">Buy price: low to high</option><option value="buyPrice:desc">Buy price: high to low</option><option value="quantityInStock:desc">Stock: high to low</option></select></div>
+      <div><label for="size">Products per page</label><select id="size"><option>12</option><option>24</option><option>48</option></select></div>
+      <div class="actions"><button class="primary" type="submit">Search</button><button id="reset" type="button">Reset</button></div>
+    </form>
+    <h2 id="listing-title">Products</h2>
+    <p id="summary" class="muted" aria-live="polite"></p>
+    <div id="products" class="grid" aria-busy="false"></div>
+    <nav id="pagination" class="pagination" aria-label="Product pages" hidden><button id="previous" type="button">Previous</button><span id="page-label"></span><button id="next" type="button">Next</button></nav>
+  </section>
+
+  <section id="detail" class="panel" aria-labelledby="detail-name" hidden>
+    <a href="#">← Back to product listing</a>
+    <article id="detail-content" hidden>
+      <div class="detail-layout">
+        <div id="detail-photo" class="photo"></div>
+        <div>
+          <p id="detail-line" class="muted"></p><h2 id="detail-name"></h2>
+          <dl id="specifications"></dl>
+          <h3>Description</h3><p id="description"></p>
+        </div>
+      </div>
+    </article>
+  </section>
+  <p class="muted">Buy price and MSRP follow the source database. Currency is not specified.</p>
+  <noscript><p>Please enable JavaScript to load products.</p></noscript>
+</main>
+<script>
+// All HTML, CSS and JavaScript live in this file. No library, import or build step.
+const $ = id => document.getElementById(id);
+const filterIds = ['keyword', 'productLine', 'minPrice', 'maxPrice', 'minStock'];
+let serverBase;
+let page = 0;
+let appliedFilters = new URLSearchParams();
+let listingLoaded = false;
+let requestController;
+let retryAction;
+
+// Use the serving application when hosted, or localhost when opened as a file.
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const base = new URL('.', location.href);
+  base.search = '';
+  base.hash = '';
+  $('server').value = base.href;
+}
+
+function setStatus(message, isError = false, retry = null) {
+  $('message').textContent = message;
+  $('status').classList.toggle('error', isError);
+  $('status').hidden = false;
+  retryAction = retry;
+  $('retry').hidden = !retry;
+}
+function readServer() {
+  if (!$('server-form').reportValidity()) return null;
+  try {
+    const url = new URL($('server').value.trim());
+    if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.search || url.hash) throw new Error();
+    url.pathname = url.pathname.replace(/\/+$/, '') + '/';
+    return url;
+  } catch {
+    setStatus('Enter a valid HTTP server URL, for example http://localhost:8080/. Do not include /api/products.', true);
+    return null;
+  }
+}
+function startRequest() {
+  requestController?.abort();
+  requestController = new AbortController();
+  return requestController;
+}
+async function fetchJson(url, signal) {
+  const response = await fetch(url, {
+    signal,
+    mode: 'cors',
+    credentials: 'omit',
+    headers: { Accept: 'application/json' }
+  });
+  if (!response.ok) {
+    const error = new Error(response.status === 404 ? 'Product not found.'
+      : response.status === 400 ? 'Please check the search values.'
+      : 'The server could not load the products.');
+    error.status = response.status;
+    throw error;
+  }
+  return response.json();
+}
+function failureMessage(error) {
+  return error.status ? error.message
+    : 'Cannot connect. Check the server URL, start Spring Boot, and enable the supplied file-origin CORS setting.';
+}
+function formatPrice(value) {
+  return value == null ? 'Not available' : Number(value).toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value != null) node.textContent = String(value);
+  if (className) node.className = className;
+  return node;
+}
+function showImage(host, product, eager = false) {
+  host.replaceChildren();
+  const image = document.createElement('img');
+  const fallback = element('span', 'Image not available', 'fallback');
+  fallback.hidden = true;
+  image.alt = product.productName;
+  image.loading = eager ? 'eager' : 'lazy';
+  image.addEventListener('error', () => { image.hidden = true; fallback.hidden = false; }, { once: true });
+  const path = product.imageUrl || `model-images/${encodeURIComponent(product.productLine)}/${encodeURIComponent(product.productCode)}.jpg`;
+  // Resolve images against the API server, never against file:// on the local computer.
+  image.src = new URL(path, serverBase).href;
+  host.append(image, fallback);
+}
+function renderProduct(product) {
+  const card = element('article', null, 'card');
+  const link = element('a');
+  link.href = '#product=' + encodeURIComponent(product.productCode);
+  const photo = element('div', null, 'photo');
+  showImage(photo, product);
+  link.append(photo,
+    element('h3', product.productName),
+    element('p', product.productLine + ' · ' + product.productCode, 'muted'),
+    element('p', product.productVendor, 'muted'),
+    element('p', 'Buy price: ' + formatPrice(product.buyPrice), 'price'),
+    element('p', 'Stock: ' + product.quantityInStock),
+    element('p', 'View details →', 'muted'));
+  card.append(link);
+  return card;
+}
+function validateFilters() {
+  $('maxPrice').setCustomValidity('');
+  if ($('minPrice').value !== '' && $('maxPrice').value !== '' && Number($('minPrice').value) > Number($('maxPrice').value)) {
+    $('maxPrice').setCustomValidity('Maximum price must be at least the minimum price.');
+  }
+  return $('filters').reportValidity();
+}
+function captureFilters() {
+  const params = new URLSearchParams();
+  for (const id of filterIds) {
+    const value = $(id).value.trim();
+    if (value !== '') params.set(id, value);
+  }
+  const [sortBy, direction] = $('sort').value.split(':');
+  params.set('sortBy', sortBy);
+  params.set('direction', direction);
+  params.set('size', $('size').value);
+  return params;
+}
+async function loadListing() {
+  listingLoaded = false;
+  const request = startRequest();
+  $('listing').hidden = false;
+  $('detail').hidden = true;
+  $('products').replaceChildren();
+  $('products').setAttribute('aria-busy', 'true');
+  $('pagination').hidden = true;
+  $('summary').textContent = '';
+  setStatus('Loading products…');
+  const url = new URL('api/products', serverBase);
+  url.search = appliedFilters.toString();
+  url.searchParams.set('page', page);
+  try {
+    const result = await fetchJson(url, request.signal);
+    if (request.signal.aborted) return;
+    if (!Array.isArray(result.content) || !Number.isInteger(result.totalPages)) throw new Error('Unexpected API response');
+    if (result.totalPages > 0 && page >= result.totalPages) {
+      page = result.totalPages - 1;
+      return loadListing();
+    }
+    for (const product of result.content) $('products').append(renderProduct(product));
+    $('summary').textContent = result.totalElements + ' products found';
+    if (result.content.length === 0) setStatus('No products found. Try different filters.');
+    else $('status').hidden = true;
+    page = result.page;
+    $('page-label').textContent = `Page ${result.page + 1} of ${result.totalPages}`;
+    $('previous').disabled = result.page === 0;
+    $('next').disabled = result.page + 1 >= result.totalPages;
+    $('pagination').hidden = result.totalPages <= 1;
+    listingLoaded = true;
+  } catch (error) {
+    if (!request.signal.aborted) {
+      listingLoaded = false;
+      setStatus(failureMessage(error), true, loadListing);
+    }
+  } finally {
+    if (request === requestController) $('products').setAttribute('aria-busy', 'false');
+  }
+}
+async function loadDetail(code) {
+  const request = startRequest();
+  $('products').setAttribute('aria-busy', 'false');
+  $('listing').hidden = true;
+  $('detail').hidden = false;
+  $('detail-content').hidden = true;
+  setStatus('Loading product details…');
+  try {
+    const product = await fetchJson(new URL('api/products/' + encodeURIComponent(code), serverBase), request.signal);
+    if (request.signal.aborted) return;
+    $('detail-name').textContent = product.productName;
+    $('detail-line').textContent = product.productLine;
+    $('description').textContent = product.productDescription || 'No description available.';
+    showImage($('detail-photo'), product, true);
+    $('specifications').replaceChildren();
+    for (const [label, value] of [
+      ['Product code', product.productCode], ['Vendor', product.productVendor],
+      ['Scale', product.productScale], ['Buy price', formatPrice(product.buyPrice)],
+      ['MSRP', formatPrice(product.msrp)], ['Stock', product.quantityInStock]
+    ]) {
+      const row = element('div');
+      row.append(element('dt', label), element('dd', value == null || value === '' ? 'Not available' : value));
+      $('specifications').append(row);
+    }
+    $('detail-content').hidden = false;
+    $('status').hidden = true;
+    document.title = product.productName + ' · Product Catalog';
+  } catch (error) {
+    if (!request.signal.aborted) setStatus(failureMessage(error), true, error.status === 404 ? null : () => loadDetail(code));
+  }
+}
+function route() {
+  if (!serverBase) return;
+  if (location.hash.startsWith('#product=')) {
+    try {
+      const code = decodeURIComponent(location.hash.slice(9));
+      if (!code) throw new Error();
+      loadDetail(code);
+    } catch {
+      requestController?.abort();
+      $('listing').hidden = true;
+      $('detail').hidden = false;
+      $('detail-content').hidden = true;
+      setStatus('Invalid product link. Go back to the listing.', true);
+    }
+  } else {
+    requestController?.abort();
+    $('listing').hidden = false;
+    $('detail').hidden = true;
+    $('status').hidden = true;
+    document.title = 'Product Catalog';
+    if (!listingLoaded) loadListing();
+  }
+}
+function applySearch() {
+  const base = readServer();
+  if (!base || !validateFilters()) return;
+  serverBase = base;
+  appliedFilters = captureFilters();
+  page = 0;
+  listingLoaded = false;
+  if (location.hash) location.hash = '';
+  else loadListing();
+}
+$('server-form').addEventListener('submit', event => { event.preventDefault(); applySearch(); });
+$('filters').addEventListener('submit', event => { event.preventDefault(); applySearch(); });
+$('reset').addEventListener('click', () => { $('filters').reset(); $('maxPrice').setCustomValidity(''); applySearch(); });
+for (const id of ['minPrice', 'maxPrice']) $(id).addEventListener('input', () => $('maxPrice').setCustomValidity(''));
+$('previous').addEventListener('click', () => { page = Math.max(0, page - 1); loadListing(); });
+$('next').addEventListener('click', () => { page++; loadListing(); });
+$('retry').addEventListener('click', () => retryAction?.());
+window.addEventListener('hashchange', route);
+serverBase = readServer();
+appliedFilters = captureFilters();
+route();
+</script>
+</body>
+</html>

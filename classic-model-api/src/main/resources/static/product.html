@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore product specifications, scale, stock, and images from the Classic Models collection.">
+  <title>Model details · Classic Models</title>
+  <link rel="stylesheet" href="assets/catalog.css">
+  <script type="module" src="assets/detail.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to model details</a>
+  <header class="site-header"><a class="brand" href="index.html" aria-label="Classic Models home"><span class="brand-mark" aria-hidden="true">CM</span><span>CLASSIC MODELS<span class="brand-caption">THE SCALE MODEL COLLECTION</span></span></a><a class="header-link" href="index.html">Explore the collection</a></header>
+  <main id="main" class="page-shell detail-shell">
+    <a id="back-link" class="back-link" href="index.html">← Back to the collection</a>
+    <div id="status" class="status detail-status" role="status" aria-live="polite"><p id="status-title">Loading model…</p><p id="status-message" class="muted"></p><button id="retry" class="button button-secondary" type="button" hidden>Try again</button></div>
+    <article id="detail" hidden>
+      <div class="detail-grid"><div><div id="detail-image" class="detail-image"></div><p class="image-caption">Product photography · <span id="image-code"></span></p></div>
+        <div class="detail-information"><p id="detail-line" class="eyebrow"></p><h1 id="detail-name"></h1><p id="detail-vendor" class="detail-vendor muted"></p><div class="detail-price"><div><span class="price-label">Buy price</span><strong id="detail-price"></strong></div><div><span class="price-label">Manufacturer's suggested retail price</span><strong id="detail-msrp" class="msrp"></strong></div></div><p class="price-note">Amounts follow the source catalog; currency is not specified.</p><p id="detail-stock" class="stock-line"></p>
+          <dl class="specifications"><div><dt>Product code</dt><dd id="detail-code"></dd></div><div><dt>Scale</dt><dd id="detail-scale"></dd></div><div><dt>Collection</dt><dd id="detail-collection"></dd></div><div><dt>Manufacturer</dt><dd id="detail-manufacturer"></dd></div></dl>
+          <section class="description"><h2>About this model</h2><p id="detail-description"></p></section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><span>CLASSIC MODELS</span><span>Every detail has a story.</span></footer>
+  <noscript><p class="noscript-note">Enable JavaScript to load model details.</p></noscript>
+</body>
+</html>
