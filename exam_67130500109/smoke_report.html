@@ -1,0 +1,3880 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student API smoke report</title><style>body{font:16px system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 16px;color:#172033}details{border:1px solid #ccd3df;border-left:6px solid #64748b;border-radius:6px;padding:12px;margin:14px 0}.PASS{border-left-color:#15803d}.FAIL,.ERROR{border-left-color:#dc2626}.SKIP{border-left-color:#d97706}summary{font-weight:bold;cursor:pointer}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3df;padding:8px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}code{overflow-wrap:anywhere}nav button{margin:4px;padding:8px}small{color:#475569}</style>
+<h1>ผลทดสอบ API สำหรับนักศึกษา</h1><p>รหัส 67130500109 | http://localhost:18080/api/v1/67130500109</p><p>2026-12-01T09:10:00.560574+00:00</p><p>PASS: 15 | FAIL: 0 | ERROR: 0 | SKIP: 0</p><h2>คะแนนฝึกซ้อม 14/14 คะแนน (100.00%)</h2><p>กรณีละ 1 คะแนนเมื่อผ่านทุกเงื่อนไข; FAIL/ERROR/SKIP ได้ 0; GET /products ไม่คิดคะแนน; ไม่ใช่คะแนนสอบจริง</p><p>PASS = ผ่านสิ่งที่ตรวจในกรณีนี้, FAIL = ตอบไม่ตรง, ERROR = ติดต่อ API ไม่ได้, SKIP = ขาดข้อมูลตั้งต้น จึงยังไม่ถือว่าผ่าน</p><p>เป็นแบบฝึกระหว่างสอบ ไม่ใช่คะแนนสอบหรือชุดตรวจทั้งหมด ตรวจ REST, DTO, validation และข้อมูลตัวอย่างผ่าน HTTP เท่านั้น</p><nav><button onclick="document.querySelectorAll('body > details').forEach(x=>x.open=true)">เปิดทุกกรณี</button><button onclick="document.querySelectorAll('body > details').forEach(x=>x.open=false)">ยุบทุกกรณี</button></nav><table><thead><tr><th>ผล</th><th>กรณี</th><th>Method / Endpoint</th><th>Expected HTTP</th><th>Actual HTTP</th><th>คะแนน</th></tr></thead><tbody><tr><td>PASS</td><td>อ่าน catalog</td><td>GET /api/v1/67130500109/products</td><td>200</td><td>200</td><td>0/0</td></tr><tr><td>PASS</td><td>อ่านลูกค้าทั้งหมด เรียง id ASC</td><td>GET /api/v1/67130500109/customers</td><td>200</td><td>200</td><td>1/1</td></tr><tr><td>PASS</td><td>อ่านลูกค้า seed</td><td>GET /api/v1/67130500109/customers/1</td><td>200</td><td>200</td><td>1/1</td></tr><tr><td>PASS</td><td>อ่าน order seed</td><td>GET /api/v1/67130500109/orders/1</td><td>200</td><td>200</td><td>1/1</td></tr><tr><td>PASS</td><td>ไม่พบลูกค้า</td><td>GET /api/v1/67130500109/customers/999999</td><td>404</td><td>404</td><td>1/1</td></tr><tr><td>PASS</td><td>แก้ไขลูกค้าโดยไม่พึ่ง POST</td><td>PUT /api/v1/67130500109/customers/25</td><td>200</td><td>200</td><td>1/1</td></tr><tr><td>PASS</td><td>ลบลูกค้าโดยไม่พึ่ง POST</td><td>DELETE /api/v1/67130500109/customers/26</td><td>204</td><td>204</td><td>1/1</td></tr><tr><td>PASS</td><td>ลบ order โดยไม่พึ่ง POST</td><td>DELETE /api/v1/67130500109/orders/6</td><td>204</td><td>204</td><td>1/1</td></tr><tr><td>PASS</td><td>Filter customerId และ minTotal</td><td>GET /api/v1/67130500109/orders?customerId=1&amp;minTotal=0</td><td>200</td><td>200</td><td>1/1</td></tr><tr><td>PASS</td><td>Filter ไม่ถูกต้อง</td><td>GET /api/v1/67130500109/orders?minTotal=-1</td><td>400</td><td>400</td><td>1/1</td></tr><tr><td>PASS</td><td>Validation ลูกค้า</td><td>POST /api/v1/67130500109/customers</td><td>400</td><td>400</td><td>1/1</td></tr><tr><td>PASS</td><td>สร้าง customers</td><td>POST /api/v1/67130500109/customers</td><td>201</td><td>201</td><td>1/1</td></tr><tr><td>PASS</td><td>อ่านข้อมูลที่เพิ่งสร้าง customers</td><td>GET /api/v1/67130500109/customers/31</td><td>200</td><td>200</td><td>1/1</td></tr><tr><td>PASS</td><td>สร้าง orders</td><td>POST /api/v1/67130500109/orders</td><td>201</td><td>201</td><td>1/1</td></tr><tr><td>PASS</td><td>อ่านข้อมูลที่เพิ่งสร้าง orders</td><td>GET /api/v1/67130500109/orders/7</td><td>200</td><td>200</td><td>1/1</td></tr></tbody></table><details open class="PASS"><summary>PASS — อ่าน catalog [0/0 คะแนน]</summary><p><code>GET /api/v1/67130500109/products</code></p><p>แนวทางตรวจ: คืน JSON array ของสินค้า</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น array</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>มีข้อมูล seed</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;อ่าน catalog&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน JSON array ของสินค้า&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น array&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;มีข้อมูล seed&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 0,
+  &quot;maxScore&quot;: 0,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/products&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:09:59 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;sku&quot;: &quot;PHONE-001&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 01&quot;,
+      &quot;brand&quot;: &quot;Samsung&quot;,
+      &quot;unitPrice&quot;: 19990.0,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;sku&quot;: &quot;PHONE-002&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 02&quot;,
+      &quot;brand&quot;: &quot;Xiaomi&quot;,
+      &quot;unitPrice&quot;: 12990.5,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;sku&quot;: &quot;PHONE-003&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 03&quot;,
+      &quot;brand&quot;: &quot;OPPO&quot;,
+      &quot;unitPrice&quot;: 7990.25,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 4,
+      &quot;sku&quot;: &quot;PHONE-004&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 04&quot;,
+      &quot;brand&quot;: &quot;Apple&quot;,
+      &quot;unitPrice&quot;: 4990.1,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 5,
+      &quot;sku&quot;: &quot;PHONE-005&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 05&quot;,
+      &quot;brand&quot;: &quot;Samsung&quot;,
+      &quot;unitPrice&quot;: 89990.99,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 6,
+      &quot;sku&quot;: &quot;PHONE-006&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 06&quot;,
+      &quot;brand&quot;: &quot;Xiaomi&quot;,
+      &quot;unitPrice&quot;: 999.99,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 7,
+      &quot;sku&quot;: &quot;PHONE-007&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 07&quot;,
+      &quot;brand&quot;: &quot;OPPO&quot;,
+      &quot;unitPrice&quot;: 2990.05,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 8,
+      &quot;sku&quot;: &quot;PHONE-008&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 08&quot;,
+      &quot;brand&quot;: &quot;Apple&quot;,
+      &quot;unitPrice&quot;: 0.1,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 9,
+      &quot;sku&quot;: &quot;PHONE-009&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 09&quot;,
+      &quot;brand&quot;: &quot;Samsung&quot;,
+      &quot;unitPrice&quot;: 15990.75,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 10,
+      &quot;sku&quot;: &quot;PHONE-010&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 10&quot;,
+      &quot;brand&quot;: &quot;Xiaomi&quot;,
+      &quot;unitPrice&quot;: 3490.2,
+      &quot;active&quot;: true
+    },
+    {
+      &quot;id&quot;: 11,
+      &quot;sku&quot;: &quot;PHONE-011&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 11&quot;,
+      &quot;brand&quot;: &quot;OPPO&quot;,
+      &quot;unitPrice&quot;: 18990.0,
+      &quot;active&quot;: false
+    },
+    {
+      &quot;id&quot;: 12,
+      &quot;sku&quot;: &quot;PHONE-012&quot;,
+      &quot;name&quot;: &quot;Demo Mobile 12&quot;,
+      &quot;brand&quot;: &quot;Apple&quot;,
+      &quot;unitPrice&quot;: 22990.0,
+      &quot;active&quot;: false
+    }
+  ],
+  &quot;rawBody&quot;: &quot;[{\&quot;id\&quot;:1,\&quot;sku\&quot;:\&quot;PHONE-001\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 01\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;unitPrice\&quot;:19990.00,\&quot;active\&quot;:true},{\&quot;id\&quot;:2,\&quot;sku\&quot;:\&quot;PHONE-002\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 02\&quot;,\&quot;brand\&quot;:\&quot;Xiaomi\&quot;,\&quot;unitPrice\&quot;:12990.50,\&quot;active\&quot;:true},{\&quot;id\&quot;:3,\&quot;sku\&quot;:\&quot;PHONE-003\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 03\&quot;,\&quot;brand\&quot;:\&quot;OPPO\&quot;,\&quot;unitPrice\&quot;:7990.25,\&quot;active\&quot;:true},{\&quot;id\&quot;:4,\&quot;sku\&quot;:\&quot;PHONE-004\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 04\&quot;,\&quot;brand\&quot;:\&quot;Apple\&quot;,\&quot;unitPrice\&quot;:4990.10,\&quot;active\&quot;:true},{\&quot;id\&quot;:5,\&quot;sku\&quot;:\&quot;PHONE-005\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 05\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;unitPrice\&quot;:89990.99,\&quot;active\&quot;:true},{\&quot;id\&quot;:6,\&quot;sku\&quot;:\&quot;PHONE-006\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 06\&quot;,\&quot;brand\&quot;:\&quot;Xiaomi\&quot;,\&quot;unitPrice\&quot;:999.99,\&quot;active\&quot;:true},{\&quot;id\&quot;:7,\&quot;sku\&quot;:\&quot;PHONE-007\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 07\&quot;,\&quot;brand\&quot;:\&quot;OPPO\&quot;,\&quot;unitPrice\&quot;:2990.05,\&quot;active\&quot;:true},{\&quot;id\&quot;:8,\&quot;sku\&quot;:\&quot;PHONE-008\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 08\&quot;,\&quot;brand\&quot;:\&quot;Apple\&quot;,\&quot;unitPrice\&quot;:0.10,\&quot;active\&quot;:true},{\&quot;id\&quot;:9,\&quot;sku\&quot;:\&quot;PHONE-009\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 09\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;unitPrice\&quot;:15990.75,\&quot;active\&quot;:true},{\&quot;id\&quot;:10,\&quot;sku\&quot;:\&quot;PHONE-010\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 10\&quot;,\&quot;brand\&quot;:\&quot;Xiaomi\&quot;,\&quot;unitPrice\&quot;:3490.20,\&quot;active\&quot;:true},{\&quot;id\&quot;:11,\&quot;sku\&quot;:\&quot;PHONE-011\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 11\&quot;,\&quot;brand\&quot;:\&quot;OPPO\&quot;,\&quot;unitPrice\&quot;:18990.00,\&quot;active\&quot;:false},{\&quot;id\&quot;:12,\&quot;sku\&quot;:\&quot;PHONE-012\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 12\&quot;,\&quot;brand\&quot;:\&quot;Apple\&quot;,\&quot;unitPrice\&quot;:22990.00,\&quot;active\&quot;:false}]&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — อ่านลูกค้าทั้งหมด เรียง id ASC [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/customers</code></p><p>แนวทางตรวจ: คืน CustomerResponse ครบ 30 คน id 1–30 จาก seed เรียง id ASC ไม่ซ้ำ; ตรวจนี้ทำก่อน POST/PUT/DELETE และไม่พึ่ง endpoint อื่น ต้องรีสตาร์ต JVM ก่อนรันทุกรอบ</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น array ของ CustomerResponse</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>จำนวนลูกค้าตรง seed ก่อนเริ่มแก้ไขข้อมูล</td><td><pre>30</pre></td><td><pre>30</pre></td><td>ผ่าน</td></tr><tr><td>ทุก id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>id เรียงจากน้อยไปมาก (ASC)</td><td><pre>[
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+]</pre></td><td><pre>[
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+]</pre></td><td>ผ่าน</td></tr><tr><td>id ไม่ซ้ำกัน</td><td><pre>30</pre></td><td><pre>30</pre></td><td>ผ่าน</td></tr><tr><td>มีลูกค้า seed ครบ id 1 ถึง 30 ไม่ขาดหรือมี id เกิน</td><td><pre>[
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+]</pre></td><td><pre>[
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[0] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[0] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[0].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[0].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[0].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[0].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[1] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[1] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[1].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[1].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[1].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[1].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[2] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[2] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[2].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[2].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[2].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[2].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[3] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[3] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[3].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[3].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[3].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[3].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[4] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[4] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[4].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[4].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[4].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[4].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[5] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[5] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[5].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[5].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[5].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[5].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[6] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[6] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[6].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[6].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[6].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[6].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[7] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[7] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[7].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[7].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[7].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[7].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[8] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[8] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[8].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[8].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[8].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[8].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[9] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[9] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[9].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[9].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[9].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[9].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[10] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[10] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[10].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[10].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[10].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[10].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[11] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[11] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[11].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[11].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[11].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[11].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[12] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[12] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[12].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[12].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[12].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[12].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[13] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[13] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[13].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[13].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[13].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[13].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[14] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[14] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[14].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[14].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[14].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[14].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[15] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[15] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[15].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[15].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[15].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[15].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[16] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[16] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[16].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[16].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[16].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[16].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[17] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[17] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[17].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[17].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[17].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[17].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[18] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[18] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[18].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[18].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[18].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[18].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[19] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[19] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[19].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[19].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[19].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[19].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[20] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[20] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[20].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[20].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[20].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[20].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[21] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[21] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[21].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[21].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[21].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[21].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[22] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[22] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[22].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[22].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[22].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[22].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[23] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[23] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[23].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[23].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[23].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[23].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[24] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[24] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[24].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[24].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[24].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[24].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[25] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[25] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[25].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[25].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[25].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[25].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[26] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[26] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[26].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[26].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[26].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[26].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[27] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[27] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[27].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[27].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[27].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[27].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[28] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[28] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[28].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[28].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[28].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[28].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[29] เป็น object</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[29] DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>customers[29].name เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[29].email เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[29].phone เป็น string ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>customers[29].address เป็น string หรือ null</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;อ่านลูกค้าทั้งหมด เรียง id ASC&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน CustomerResponse ครบ 30 คน id 1–30 จาก seed เรียง id ASC ไม่ซ้ำ; ตรวจนี้ทำก่อน POST/PUT/DELETE และไม่พึ่ง endpoint อื่น ต้องรีสตาร์ต JVM ก่อนรันทุกรอบ&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น array ของ CustomerResponse&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;จำนวนลูกค้าตรง seed ก่อนเริ่มแก้ไขข้อมูล&quot;,
+      &quot;expected&quot;: 30,
+      &quot;actual&quot;: 30,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;ทุก id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;id เรียงจากน้อยไปมาก (ASC)&quot;,
+      &quot;expected&quot;: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      &quot;actual&quot;: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;id ไม่ซ้ำกัน&quot;,
+      &quot;expected&quot;: 30,
+      &quot;actual&quot;: 30,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;มีลูกค้า seed ครบ id 1 ถึง 30 ไม่ขาดหรือมี id เกิน&quot;,
+      &quot;expected&quot;: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      &quot;actual&quot;: [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[0] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[0] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[0].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[0].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[0].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[0].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[1] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[1] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[1].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[1].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[1].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[1].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[2] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[2] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[2].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[2].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[2].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[2].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[3] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[3] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[3].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[3].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[3].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[3].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[4] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[4] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[4].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[4].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[4].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[4].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[5] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[5] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[5].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[5].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[5].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[5].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[6] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[6] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[6].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[6].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[6].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[6].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[7] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[7] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[7].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[7].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[7].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[7].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[8] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[8] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[8].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[8].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[8].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[8].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[9] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[9] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[9].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[9].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[9].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[9].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[10] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[10] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[10].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[10].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[10].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[10].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[11] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[11] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[11].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[11].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[11].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[11].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[12] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[12] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[12].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[12].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[12].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[12].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[13] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[13] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[13].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[13].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[13].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[13].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[14] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[14] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[14].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[14].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[14].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[14].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[15] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[15] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[15].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[15].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[15].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[15].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[16] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[16] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[16].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[16].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[16].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[16].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[17] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[17] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[17].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[17].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[17].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[17].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[18] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[18] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[18].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[18].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[18].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[18].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[19] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[19] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[19].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[19].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[19].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[19].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[20] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[20] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[20].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[20].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[20].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[20].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[21] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[21] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[21].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[21].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[21].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[21].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[22] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[22] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[22].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[22].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[22].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[22].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[23] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[23] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[23].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[23].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[23].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[23].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[24] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[24] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[24].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[24].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[24].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[24].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[25] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[25] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[25].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[25].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[25].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[25].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[26] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[26] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[26].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[26].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[26].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[26].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[27] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[27] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[27].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[27].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[27].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[27].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[28] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[28] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[28].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[28].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[28].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[28].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[29] เป็น object&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[29] DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[29].name เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[29].email เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[29].phone เป็น string ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;customers[29].address เป็น string หรือ null&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Customer 01&quot;,
+      &quot;email&quot;: &quot;customer01@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000001&quot;,
+      &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;name&quot;: &quot;Customer 02&quot;,
+      &quot;email&quot;: &quot;customer02@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000002&quot;,
+      &quot;address&quot;: &quot;2 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 3,
+      &quot;name&quot;: &quot;Customer 03&quot;,
+      &quot;email&quot;: &quot;customer03@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000003&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 4,
+      &quot;name&quot;: &quot;Customer 04&quot;,
+      &quot;email&quot;: &quot;customer04@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000004&quot;,
+      &quot;address&quot;: &quot;4 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 5,
+      &quot;name&quot;: &quot;Customer 05&quot;,
+      &quot;email&quot;: &quot;customer05@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000005&quot;,
+      &quot;address&quot;: &quot;5 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 6,
+      &quot;name&quot;: &quot;Customer 06&quot;,
+      &quot;email&quot;: &quot;customer06@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000006&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 7,
+      &quot;name&quot;: &quot;Customer 07&quot;,
+      &quot;email&quot;: &quot;customer07@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000007&quot;,
+      &quot;address&quot;: &quot;7 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 8,
+      &quot;name&quot;: &quot;Customer 08&quot;,
+      &quot;email&quot;: &quot;customer08@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000008&quot;,
+      &quot;address&quot;: &quot;8 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 9,
+      &quot;name&quot;: &quot;Customer 09&quot;,
+      &quot;email&quot;: &quot;customer09@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000009&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 10,
+      &quot;name&quot;: &quot;Customer 10&quot;,
+      &quot;email&quot;: &quot;customer10@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000010&quot;,
+      &quot;address&quot;: &quot;10 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 11,
+      &quot;name&quot;: &quot;Customer 11&quot;,
+      &quot;email&quot;: &quot;customer11@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000011&quot;,
+      &quot;address&quot;: &quot;11 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 12,
+      &quot;name&quot;: &quot;Customer 12&quot;,
+      &quot;email&quot;: &quot;customer12@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000012&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 13,
+      &quot;name&quot;: &quot;Customer 13&quot;,
+      &quot;email&quot;: &quot;customer13@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000013&quot;,
+      &quot;address&quot;: &quot;13 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 14,
+      &quot;name&quot;: &quot;Customer 14&quot;,
+      &quot;email&quot;: &quot;customer14@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000014&quot;,
+      &quot;address&quot;: &quot;14 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 15,
+      &quot;name&quot;: &quot;Customer 15&quot;,
+      &quot;email&quot;: &quot;customer15@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000015&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 16,
+      &quot;name&quot;: &quot;Customer 16&quot;,
+      &quot;email&quot;: &quot;customer16@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000016&quot;,
+      &quot;address&quot;: &quot;16 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 17,
+      &quot;name&quot;: &quot;Customer 17&quot;,
+      &quot;email&quot;: &quot;customer17@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000017&quot;,
+      &quot;address&quot;: &quot;17 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 18,
+      &quot;name&quot;: &quot;Customer 18&quot;,
+      &quot;email&quot;: &quot;customer18@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000018&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 19,
+      &quot;name&quot;: &quot;Customer 19&quot;,
+      &quot;email&quot;: &quot;customer19@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000019&quot;,
+      &quot;address&quot;: &quot;19 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 20,
+      &quot;name&quot;: &quot;Customer 20&quot;,
+      &quot;email&quot;: &quot;customer20@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000020&quot;,
+      &quot;address&quot;: &quot;20 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 21,
+      &quot;name&quot;: &quot;Customer 21&quot;,
+      &quot;email&quot;: &quot;customer21@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000021&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 22,
+      &quot;name&quot;: &quot;Customer 22&quot;,
+      &quot;email&quot;: &quot;customer22@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000022&quot;,
+      &quot;address&quot;: &quot;22 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 23,
+      &quot;name&quot;: &quot;Customer 23&quot;,
+      &quot;email&quot;: &quot;customer23@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000023&quot;,
+      &quot;address&quot;: &quot;23 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 24,
+      &quot;name&quot;: &quot;Customer 24&quot;,
+      &quot;email&quot;: &quot;customer24@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000024&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 25,
+      &quot;name&quot;: &quot;Customer 25&quot;,
+      &quot;email&quot;: &quot;customer25@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000025&quot;,
+      &quot;address&quot;: &quot;25 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 26,
+      &quot;name&quot;: &quot;Customer 26&quot;,
+      &quot;email&quot;: &quot;customer26@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000026&quot;,
+      &quot;address&quot;: &quot;26 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 27,
+      &quot;name&quot;: &quot;Customer 27&quot;,
+      &quot;email&quot;: &quot;customer27@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000027&quot;,
+      &quot;address&quot;: null
+    },
+    {
+      &quot;id&quot;: 28,
+      &quot;name&quot;: &quot;Customer 28&quot;,
+      &quot;email&quot;: &quot;customer28@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000028&quot;,
+      &quot;address&quot;: &quot;28 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 29,
+      &quot;name&quot;: &quot;Customer 29&quot;,
+      &quot;email&quot;: &quot;customer29@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000029&quot;,
+      &quot;address&quot;: &quot;29 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    {
+      &quot;id&quot;: 30,
+      &quot;name&quot;: &quot;Customer 30&quot;,
+      &quot;email&quot;: &quot;customer30@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000030&quot;,
+      &quot;address&quot;: null
+    }
+  ],
+  &quot;rawBody&quot;: &quot;[{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:2,\&quot;name\&quot;:\&quot;Customer 02\&quot;,\&quot;email\&quot;:\&quot;customer02@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000002\&quot;,\&quot;address\&quot;:\&quot;2 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:3,\&quot;name\&quot;:\&quot;Customer 03\&quot;,\&quot;email\&quot;:\&quot;customer03@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000003\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:4,\&quot;name\&quot;:\&quot;Customer 04\&quot;,\&quot;email\&quot;:\&quot;customer04@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000004\&quot;,\&quot;address\&quot;:\&quot;4 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:5,\&quot;name\&quot;:\&quot;Customer 05\&quot;,\&quot;email\&quot;:\&quot;customer05@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000005\&quot;,\&quot;address\&quot;:\&quot;5 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:6,\&quot;name\&quot;:\&quot;Customer 06\&quot;,\&quot;email\&quot;:\&quot;customer06@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000006\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:7,\&quot;name\&quot;:\&quot;Customer 07\&quot;,\&quot;email\&quot;:\&quot;customer07@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000007\&quot;,\&quot;address\&quot;:\&quot;7 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:8,\&quot;name\&quot;:\&quot;Customer 08\&quot;,\&quot;email\&quot;:\&quot;customer08@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000008\&quot;,\&quot;address\&quot;:\&quot;8 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:9,\&quot;name\&quot;:\&quot;Customer 09\&quot;,\&quot;email\&quot;:\&quot;customer09@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000009\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:10,\&quot;name\&quot;:\&quot;Customer 10\&quot;,\&quot;email\&quot;:\&quot;customer10@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000010\&quot;,\&quot;address\&quot;:\&quot;10 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:11,\&quot;name\&quot;:\&quot;Customer 11\&quot;,\&quot;email\&quot;:\&quot;customer11@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000011\&quot;,\&quot;address\&quot;:\&quot;11 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:12,\&quot;name\&quot;:\&quot;Customer 12\&quot;,\&quot;email\&quot;:\&quot;customer12@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000012\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:13,\&quot;name\&quot;:\&quot;Customer 13\&quot;,\&quot;email\&quot;:\&quot;customer13@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000013\&quot;,\&quot;address\&quot;:\&quot;13 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:14,\&quot;name\&quot;:\&quot;Customer 14\&quot;,\&quot;email\&quot;:\&quot;customer14@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000014\&quot;,\&quot;address\&quot;:\&quot;14 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:15,\&quot;name\&quot;:\&quot;Customer 15\&quot;,\&quot;email\&quot;:\&quot;customer15@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000015\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:16,\&quot;name\&quot;:\&quot;Customer 16\&quot;,\&quot;email\&quot;:\&quot;customer16@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000016\&quot;,\&quot;address\&quot;:\&quot;16 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:17,\&quot;name\&quot;:\&quot;Customer 17\&quot;,\&quot;email\&quot;:\&quot;customer17@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000017\&quot;,\&quot;address\&quot;:\&quot;17 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:18,\&quot;name\&quot;:\&quot;Customer 18\&quot;,\&quot;email\&quot;:\&quot;customer18@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000018\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:19,\&quot;name\&quot;:\&quot;Customer 19\&quot;,\&quot;email\&quot;:\&quot;customer19@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000019\&quot;,\&quot;address\&quot;:\&quot;19 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:20,\&quot;name\&quot;:\&quot;Customer 20\&quot;,\&quot;email\&quot;:\&quot;customer20@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000020\&quot;,\&quot;address\&quot;:\&quot;20 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:21,\&quot;name\&quot;:\&quot;Customer 21\&quot;,\&quot;email\&quot;:\&quot;customer21@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000021\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:22,\&quot;name\&quot;:\&quot;Customer 22\&quot;,\&quot;email\&quot;:\&quot;customer22@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000022\&quot;,\&quot;address\&quot;:\&quot;22 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:23,\&quot;name\&quot;:\&quot;Customer 23\&quot;,\&quot;email\&quot;:\&quot;customer23@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000023\&quot;,\&quot;address\&quot;:\&quot;23 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:24,\&quot;name\&quot;:\&quot;Customer 24\&quot;,\&quot;email\&quot;:\&quot;customer24@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000024\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:25,\&quot;name\&quot;:\&quot;Customer 25\&quot;,\&quot;email\&quot;:\&quot;customer25@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000025\&quot;,\&quot;address\&quot;:\&quot;25 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:26,\&quot;name\&quot;:\&quot;Customer 26\&quot;,\&quot;email\&quot;:\&quot;customer26@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000026\&quot;,\&quot;address\&quot;:\&quot;26 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:27,\&quot;name\&quot;:\&quot;Customer 27\&quot;,\&quot;email\&quot;:\&quot;customer27@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000027\&quot;,\&quot;address\&quot;:null},{\&quot;id\&quot;:28,\&quot;name\&quot;:\&quot;Customer 28\&quot;,\&quot;email\&quot;:\&quot;customer28@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000028\&quot;,\&quot;address\&quot;:\&quot;28 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:29,\&quot;name\&quot;:\&quot;Customer 29\&quot;,\&quot;email\&quot;:\&quot;customer29@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000029\&quot;,\&quot;address\&quot;:\&quot;29 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},{\&quot;id\&quot;:30,\&quot;name\&quot;:\&quot;Customer 30\&quot;,\&quot;email\&quot;:\&quot;customer30@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000030\&quot;,\&quot;address\&quot;:null}]&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — อ่านลูกค้า seed [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/customers/1</code></p><p>แนวทางตรวจ: คืน Customer DTO</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer.id</td><td><pre>1</pre></td><td><pre>1</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;อ่านลูกค้า seed&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน Customer DTO&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.id&quot;,
+      &quot;expected&quot;: 1,
+      &quot;actual&quot;: 1,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers/1&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 1,
+    &quot;name&quot;: &quot;Customer 01&quot;,
+    &quot;email&quot;: &quot;customer01@example.test&quot;,
+    &quot;phone&quot;: &quot;0800000001&quot;,
+    &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — อ่าน order seed [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/orders/1</code></p><p>แนวทางตรวจ: คืน Order DTO พร้อม customer และ items</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order DTO fields</td><td><pre>[
+  &quot;customer&quot;,
+  &quot;id&quot;,
+  &quot;items&quot;,
+  &quot;total&quot;
+]</pre></td><td><pre>[
+  &quot;customer&quot;,
+  &quot;id&quot;,
+  &quot;items&quot;,
+  &quot;total&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>Order.id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order.items ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order.total เป็นตัวเลข</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;อ่าน order seed&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน Order DTO พร้อม customer และ items&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;customer&quot;,
+        &quot;id&quot;,
+        &quot;items&quot;,
+        &quot;total&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;customer&quot;,
+        &quot;id&quot;,
+        &quot;items&quot;,
+        &quot;total&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.items ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.total เป็นตัวเลข&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/orders/1&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 1,
+    &quot;customer&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Customer 01&quot;,
+      &quot;email&quot;: &quot;customer01@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000001&quot;,
+      &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: 1,
+        &quot;productId&quot;: 1,
+        &quot;sku&quot;: &quot;PHONE-001&quot;,
+        &quot;name&quot;: &quot;Demo Mobile 01&quot;,
+        &quot;brand&quot;: &quot;Samsung&quot;,
+        &quot;quantity&quot;: 2,
+        &quot;unitPrice&quot;: 19990.0,
+        &quot;lineTotal&quot;: 39980.0
+      },
+      {
+        &quot;id&quot;: 2,
+        &quot;productId&quot;: 3,
+        &quot;sku&quot;: &quot;PHONE-003&quot;,
+        &quot;name&quot;: &quot;Demo Mobile 03&quot;,
+        &quot;brand&quot;: &quot;OPPO&quot;,
+        &quot;quantity&quot;: 2,
+        &quot;unitPrice&quot;: 7990.25,
+        &quot;lineTotal&quot;: 15980.5
+      }
+    ],
+    &quot;total&quot;: 55960.5
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:1,\&quot;customer\&quot;:{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},\&quot;items\&quot;:[{\&quot;id\&quot;:1,\&quot;productId\&quot;:1,\&quot;sku\&quot;:\&quot;PHONE-001\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 01\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:19990.00,\&quot;lineTotal\&quot;:39980.00},{\&quot;id\&quot;:2,\&quot;productId\&quot;:3,\&quot;sku\&quot;:\&quot;PHONE-003\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 03\&quot;,\&quot;brand\&quot;:\&quot;OPPO\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:7990.25,\&quot;lineTotal\&quot;:15980.50}],\&quot;total\&quot;:55960.50}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — ไม่พบลูกค้า [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/customers/999999</code></p><p>แนวทางตรวจ: ตรวจ Exception handler และ Error DTO</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>404</pre></td><td><pre>404</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Error DTO fields</td><td><pre>[
+  &quot;code&quot;,
+  &quot;fieldErrors&quot;,
+  &quot;message&quot;,
+  &quot;path&quot;,
+  &quot;status&quot;
+]</pre></td><td><pre>[
+  &quot;code&quot;,
+  &quot;fieldErrors&quot;,
+  &quot;message&quot;,
+  &quot;path&quot;,
+  &quot;status&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>Error.status</td><td><pre>404</pre></td><td><pre>404</pre></td><td>ผ่าน</td></tr><tr><td>Error.code</td><td><pre>&quot;CUSTOMER_NOT_FOUND&quot;</pre></td><td><pre>&quot;CUSTOMER_NOT_FOUND&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Error.path</td><td><pre>&quot;/api/v1/67130500109/customers/999999&quot;</pre></td><td><pre>&quot;/api/v1/67130500109/customers/999999&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Error.message ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Error.fieldErrors เป็น list</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>ไม่มี field error ใช้ []</td><td><pre>[]</pre></td><td><pre>[]</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;ไม่พบลูกค้า&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;ตรวจ Exception handler และ Error DTO&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 404,
+      &quot;actual&quot;: 404,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;code&quot;,
+        &quot;fieldErrors&quot;,
+        &quot;message&quot;,
+        &quot;path&quot;,
+        &quot;status&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;code&quot;,
+        &quot;fieldErrors&quot;,
+        &quot;message&quot;,
+        &quot;path&quot;,
+        &quot;status&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.status&quot;,
+      &quot;expected&quot;: 404,
+      &quot;actual&quot;: 404,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.code&quot;,
+      &quot;expected&quot;: &quot;CUSTOMER_NOT_FOUND&quot;,
+      &quot;actual&quot;: &quot;CUSTOMER_NOT_FOUND&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.path&quot;,
+      &quot;expected&quot;: &quot;/api/v1/67130500109/customers/999999&quot;,
+      &quot;actual&quot;: &quot;/api/v1/67130500109/customers/999999&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.message ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.fieldErrors เป็น list&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;ไม่มี field error ใช้ []&quot;,
+      &quot;expected&quot;: [],
+      &quot;actual&quot;: [],
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers/999999&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 404,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;status&quot;: 404,
+    &quot;code&quot;: &quot;CUSTOMER_NOT_FOUND&quot;,
+    &quot;message&quot;: &quot;Customer not found for id 999999&quot;,
+    &quot;path&quot;: &quot;/api/v1/67130500109/customers/999999&quot;,
+    &quot;fieldErrors&quot;: []
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;status\&quot;:404,\&quot;code\&quot;:\&quot;CUSTOMER_NOT_FOUND\&quot;,\&quot;message\&quot;:\&quot;Customer not found for id 999999\&quot;,\&quot;path\&quot;:\&quot;/api/v1/67130500109/customers/999999\&quot;,\&quot;fieldErrors\&quot;:[]}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — แก้ไขลูกค้าโดยไม่พึ่ง POST [1/1 คะแนน]</summary><p><code>PUT /api/v1/67130500109/customers/25</code></p><p>แนวทางตรวจ: PUT แบบแทนที่ข้อมูล คืน DTO ที่แก้แล้ว; ใช้ seed 25</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer.id</td><td><pre>25</pre></td><td><pre>25</pre></td><td>ผ่าน</td></tr><tr><td>Customer.name</td><td><pre>&quot;Smoke Updated&quot;</pre></td><td><pre>&quot;Smoke Updated&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.email</td><td><pre>&quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test&quot;</pre></td><td><pre>&quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.phone</td><td><pre>&quot;0812345678&quot;</pre></td><td><pre>&quot;0812345678&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.address</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;แก้ไขลูกค้าโดยไม่พึ่ง POST&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;PUT แบบแทนที่ข้อมูล คืน DTO ที่แก้แล้ว; ใช้ seed 25&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.id&quot;,
+      &quot;expected&quot;: 25,
+      &quot;actual&quot;: 25,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.name&quot;,
+      &quot;expected&quot;: &quot;Smoke Updated&quot;,
+      &quot;actual&quot;: &quot;Smoke Updated&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.email&quot;,
+      &quot;expected&quot;: &quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test&quot;,
+      &quot;actual&quot;: &quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.phone&quot;,
+      &quot;expected&quot;: &quot;0812345678&quot;,
+      &quot;actual&quot;: &quot;0812345678&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.address&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;PUT&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers/25&quot;,
+  &quot;requestBody&quot;: {
+    &quot;name&quot;: &quot;Smoke Updated&quot;,
+    &quot;email&quot;: &quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test&quot;,
+    &quot;phone&quot;: &quot;0812345678&quot;,
+    &quot;address&quot;: null
+  },
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 25,
+    &quot;name&quot;: &quot;Smoke Updated&quot;,
+    &quot;email&quot;: &quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test&quot;,
+    &quot;phone&quot;: &quot;0812345678&quot;,
+    &quot;address&quot;: null
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:25,\&quot;name\&quot;:\&quot;Smoke Updated\&quot;,\&quot;email\&quot;:\&quot;smoke-put-cd0545e4277d43b39a7e274dbc13025b@example.test\&quot;,\&quot;phone\&quot;:\&quot;0812345678\&quot;,\&quot;address\&quot;:null}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — ลบลูกค้าโดยไม่พึ่ง POST [1/1 คะแนน]</summary><p><code>DELETE /api/v1/67130500109/customers/26</code></p><p>แนวทางตรวจ: ใช้ seed 26; HTTP 204 และ body ว่าง</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>204</pre></td><td><pre>204</pre></td><td>ผ่าน</td></tr><tr><td>204 ต้องไม่มี response body</td><td><pre>&quot;&quot;</pre></td><td><pre>&quot;&quot;</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;ลบลูกค้าโดยไม่พึ่ง POST&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;ใช้ seed 26; HTTP 204 และ body ว่าง&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 204,
+      &quot;actual&quot;: 204,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;204 ต้องไม่มี response body&quot;,
+      &quot;expected&quot;: &quot;&quot;,
+      &quot;actual&quot;: &quot;&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;DELETE&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers/26&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 204,
+  &quot;responseHeaders&quot;: {
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: null,
+  &quot;rawBody&quot;: &quot;&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — ลบ order โดยไม่พึ่ง POST [1/1 คะแนน]</summary><p><code>DELETE /api/v1/67130500109/orders/6</code></p><p>แนวทางตรวจ: ใช้ seed order 6; HTTP 204 และ body ว่าง</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>204</pre></td><td><pre>204</pre></td><td>ผ่าน</td></tr><tr><td>204 ต้องไม่มี response body</td><td><pre>&quot;&quot;</pre></td><td><pre>&quot;&quot;</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;ลบ order โดยไม่พึ่ง POST&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;ใช้ seed order 6; HTTP 204 และ body ว่าง&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 204,
+      &quot;actual&quot;: 204,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;204 ต้องไม่มี response body&quot;,
+      &quot;expected&quot;: &quot;&quot;,
+      &quot;actual&quot;: &quot;&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;DELETE&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/orders/6&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 204,
+  &quot;responseHeaders&quot;: {
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: null,
+  &quot;rawBody&quot;: &quot;&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — Filter customerId และ minTotal [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/orders?customerId=1&amp;minTotal=0</code></p><p>แนวทางตรวจ: รวมเงื่อนไขแบบ AND; seed customer 1 ต้องมีผลลัพธ์</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น array</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>มีข้อมูล seed</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>ทุก order เป็นของ customer 1</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>ทุก total &gt;= 0</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;Filter customerId และ minTotal&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;รวมเงื่อนไขแบบ AND; seed customer 1 ต้องมีผลลัพธ์&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น array&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;มีข้อมูล seed&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;ทุก order เป็นของ customer 1&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;ทุก total &gt;= 0&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/orders?customerId=1&amp;minTotal=0&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: [
+    {
+      &quot;id&quot;: 1,
+      &quot;customer&quot;: {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;Customer 01&quot;,
+        &quot;email&quot;: &quot;customer01@example.test&quot;,
+        &quot;phone&quot;: &quot;0800000001&quot;,
+        &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+      },
+      &quot;items&quot;: [
+        {
+          &quot;id&quot;: 1,
+          &quot;productId&quot;: 1,
+          &quot;sku&quot;: &quot;PHONE-001&quot;,
+          &quot;name&quot;: &quot;Demo Mobile 01&quot;,
+          &quot;brand&quot;: &quot;Samsung&quot;,
+          &quot;quantity&quot;: 2,
+          &quot;unitPrice&quot;: 19990.0,
+          &quot;lineTotal&quot;: 39980.0
+        },
+        {
+          &quot;id&quot;: 2,
+          &quot;productId&quot;: 3,
+          &quot;sku&quot;: &quot;PHONE-003&quot;,
+          &quot;name&quot;: &quot;Demo Mobile 03&quot;,
+          &quot;brand&quot;: &quot;OPPO&quot;,
+          &quot;quantity&quot;: 2,
+          &quot;unitPrice&quot;: 7990.25,
+          &quot;lineTotal&quot;: 15980.5
+        }
+      ],
+      &quot;total&quot;: 55960.5
+    },
+    {
+      &quot;id&quot;: 2,
+      &quot;customer&quot;: {
+        &quot;id&quot;: 1,
+        &quot;name&quot;: &quot;Customer 01&quot;,
+        &quot;email&quot;: &quot;customer01@example.test&quot;,
+        &quot;phone&quot;: &quot;0800000001&quot;,
+        &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+      },
+      &quot;items&quot;: [
+        {
+          &quot;id&quot;: 3,
+          &quot;productId&quot;: 2,
+          &quot;sku&quot;: &quot;PHONE-002&quot;,
+          &quot;name&quot;: &quot;Demo Mobile 02&quot;,
+          &quot;brand&quot;: &quot;Xiaomi&quot;,
+          &quot;quantity&quot;: 3,
+          &quot;unitPrice&quot;: 12990.5,
+          &quot;lineTotal&quot;: 38971.5
+        },
+        {
+          &quot;id&quot;: 4,
+          &quot;productId&quot;: 4,
+          &quot;sku&quot;: &quot;PHONE-004&quot;,
+          &quot;name&quot;: &quot;Demo Mobile 04&quot;,
+          &quot;brand&quot;: &quot;Apple&quot;,
+          &quot;quantity&quot;: 2,
+          &quot;unitPrice&quot;: 4990.1,
+          &quot;lineTotal&quot;: 9980.2
+        }
+      ],
+      &quot;total&quot;: 48951.7
+    }
+  ],
+  &quot;rawBody&quot;: &quot;[{\&quot;id\&quot;:1,\&quot;customer\&quot;:{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},\&quot;items\&quot;:[{\&quot;id\&quot;:1,\&quot;productId\&quot;:1,\&quot;sku\&quot;:\&quot;PHONE-001\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 01\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:19990.00,\&quot;lineTotal\&quot;:39980.00},{\&quot;id\&quot;:2,\&quot;productId\&quot;:3,\&quot;sku\&quot;:\&quot;PHONE-003\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 03\&quot;,\&quot;brand\&quot;:\&quot;OPPO\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:7990.25,\&quot;lineTotal\&quot;:15980.50}],\&quot;total\&quot;:55960.50},{\&quot;id\&quot;:2,\&quot;customer\&quot;:{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},\&quot;items\&quot;:[{\&quot;id\&quot;:3,\&quot;productId\&quot;:2,\&quot;sku\&quot;:\&quot;PHONE-002\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 02\&quot;,\&quot;brand\&quot;:\&quot;Xiaomi\&quot;,\&quot;quantity\&quot;:3,\&quot;unitPrice\&quot;:12990.50,\&quot;lineTotal\&quot;:38971.50},{\&quot;id\&quot;:4,\&quot;productId\&quot;:4,\&quot;sku\&quot;:\&quot;PHONE-004\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 04\&quot;,\&quot;brand\&quot;:\&quot;Apple\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:4990.10,\&quot;lineTotal\&quot;:9980.20}],\&quot;total\&quot;:48951.70}]&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — Filter ไม่ถูกต้อง [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/orders?minTotal=-1</code></p><p>แนวทางตรวจ: minTotal ต้องไม่ติดลบ; path ไม่รวม query</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>400</pre></td><td><pre>400</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Error DTO fields</td><td><pre>[
+  &quot;code&quot;,
+  &quot;fieldErrors&quot;,
+  &quot;message&quot;,
+  &quot;path&quot;,
+  &quot;status&quot;
+]</pre></td><td><pre>[
+  &quot;code&quot;,
+  &quot;fieldErrors&quot;,
+  &quot;message&quot;,
+  &quot;path&quot;,
+  &quot;status&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>Error.status</td><td><pre>400</pre></td><td><pre>400</pre></td><td>ผ่าน</td></tr><tr><td>Error.code</td><td><pre>&quot;INVALID_REQUEST&quot;</pre></td><td><pre>&quot;INVALID_REQUEST&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Error.path</td><td><pre>&quot;/api/v1/67130500109/orders&quot;</pre></td><td><pre>&quot;/api/v1/67130500109/orders&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Error.message ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Error.fieldErrors เป็น list</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>ไม่มี field error ใช้ []</td><td><pre>[]</pre></td><td><pre>[]</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;Filter ไม่ถูกต้อง&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;minTotal ต้องไม่ติดลบ; path ไม่รวม query&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 400,
+      &quot;actual&quot;: 400,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;code&quot;,
+        &quot;fieldErrors&quot;,
+        &quot;message&quot;,
+        &quot;path&quot;,
+        &quot;status&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;code&quot;,
+        &quot;fieldErrors&quot;,
+        &quot;message&quot;,
+        &quot;path&quot;,
+        &quot;status&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.status&quot;,
+      &quot;expected&quot;: 400,
+      &quot;actual&quot;: 400,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.code&quot;,
+      &quot;expected&quot;: &quot;INVALID_REQUEST&quot;,
+      &quot;actual&quot;: &quot;INVALID_REQUEST&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.path&quot;,
+      &quot;expected&quot;: &quot;/api/v1/67130500109/orders&quot;,
+      &quot;actual&quot;: &quot;/api/v1/67130500109/orders&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.message ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.fieldErrors เป็น list&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;ไม่มี field error ใช้ []&quot;,
+      &quot;expected&quot;: [],
+      &quot;actual&quot;: [],
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/orders?minTotal=-1&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 400,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;status&quot;: 400,
+    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+    &quot;message&quot;: &quot;minTotal must be non-negative&quot;,
+    &quot;path&quot;: &quot;/api/v1/67130500109/orders&quot;,
+    &quot;fieldErrors&quot;: []
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;status\&quot;:400,\&quot;code\&quot;:\&quot;INVALID_REQUEST\&quot;,\&quot;message\&quot;:\&quot;minTotal must be non-negative\&quot;,\&quot;path\&quot;:\&quot;/api/v1/67130500109/orders\&quot;,\&quot;fieldErrors\&quot;:[]}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — Validation ลูกค้า [1/1 คะแนน]</summary><p><code>POST /api/v1/67130500109/customers</code></p><p>แนวทางตรวจ: คืน 400 พร้อมรายละเอียด fieldErrors</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>400</pre></td><td><pre>400</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Error DTO fields</td><td><pre>[
+  &quot;code&quot;,
+  &quot;fieldErrors&quot;,
+  &quot;message&quot;,
+  &quot;path&quot;,
+  &quot;status&quot;
+]</pre></td><td><pre>[
+  &quot;code&quot;,
+  &quot;fieldErrors&quot;,
+  &quot;message&quot;,
+  &quot;path&quot;,
+  &quot;status&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>Error.status</td><td><pre>400</pre></td><td><pre>400</pre></td><td>ผ่าน</td></tr><tr><td>Error.code</td><td><pre>&quot;VALIDATION_ERROR&quot;</pre></td><td><pre>&quot;VALIDATION_ERROR&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Error.path</td><td><pre>&quot;/api/v1/67130500109/customers&quot;</pre></td><td><pre>&quot;/api/v1/67130500109/customers&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Error.message ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Error.fieldErrors เป็น list</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>มีรายละเอียด field ที่ไม่ถูกต้อง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;Validation ลูกค้า&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน 400 พร้อมรายละเอียด fieldErrors&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 400,
+      &quot;actual&quot;: 400,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;code&quot;,
+        &quot;fieldErrors&quot;,
+        &quot;message&quot;,
+        &quot;path&quot;,
+        &quot;status&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;code&quot;,
+        &quot;fieldErrors&quot;,
+        &quot;message&quot;,
+        &quot;path&quot;,
+        &quot;status&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.status&quot;,
+      &quot;expected&quot;: 400,
+      &quot;actual&quot;: 400,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.code&quot;,
+      &quot;expected&quot;: &quot;VALIDATION_ERROR&quot;,
+      &quot;actual&quot;: &quot;VALIDATION_ERROR&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.path&quot;,
+      &quot;expected&quot;: &quot;/api/v1/67130500109/customers&quot;,
+      &quot;actual&quot;: &quot;/api/v1/67130500109/customers&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.message ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Error.fieldErrors เป็น list&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;มีรายละเอียด field ที่ไม่ถูกต้อง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers&quot;,
+  &quot;requestBody&quot;: {
+    &quot;name&quot;: &quot;&quot;,
+    &quot;email&quot;: &quot;bad&quot;,
+    &quot;phone&quot;: &quot;x&quot;
+  },
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 400,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;status&quot;: 400,
+    &quot;code&quot;: &quot;VALIDATION_ERROR&quot;,
+    &quot;message&quot;: &quot;Validation failed&quot;,
+    &quot;path&quot;: &quot;/api/v1/67130500109/customers&quot;,
+    &quot;fieldErrors&quot;: [
+      {
+        &quot;field&quot;: &quot;email&quot;,
+        &quot;message&quot;: &quot;must match \&quot;[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\&quot;&quot;
+      },
+      {
+        &quot;field&quot;: &quot;phone&quot;,
+        &quot;message&quot;: &quot;must match \&quot;0[0-9]{9}\&quot;&quot;
+      },
+      {
+        &quot;field&quot;: &quot;name&quot;,
+        &quot;message&quot;: &quot;size must be between 1 and 100&quot;
+      }
+    ]
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;status\&quot;:400,\&quot;code\&quot;:\&quot;VALIDATION_ERROR\&quot;,\&quot;message\&quot;:\&quot;Validation failed\&quot;,\&quot;path\&quot;:\&quot;/api/v1/67130500109/customers\&quot;,\&quot;fieldErrors\&quot;:[{\&quot;field\&quot;:\&quot;email\&quot;,\&quot;message\&quot;:\&quot;must match \\\&quot;[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\\\.[A-Za-z]{2,}\\\&quot;\&quot;},{\&quot;field\&quot;:\&quot;phone\&quot;,\&quot;message\&quot;:\&quot;must match \\\&quot;0[0-9]{9}\\\&quot;\&quot;},{\&quot;field\&quot;:\&quot;name\&quot;,\&quot;message\&quot;:\&quot;size must be between 1 and 100\&quot;}]}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — สร้าง customers [1/1 คะแนน]</summary><p><code>POST /api/v1/67130500109/customers</code></p><p>แนวทางตรวจ: คืน 201 + Location + DTO; order ใช้ seed customer จึงไม่ขึ้นกับ customer POST</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>201</pre></td><td><pre>201</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer.name</td><td><pre>&quot;Smoke Buyer&quot;</pre></td><td><pre>&quot;Smoke Buyer&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.email</td><td><pre>&quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;</pre></td><td><pre>&quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.phone</td><td><pre>&quot;0812345678&quot;</pre></td><td><pre>&quot;0812345678&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.address</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Location path ตรงกับ id ที่สร้าง</td><td><pre>&quot;/api/v1/67130500109/customers/31&quot;</pre></td><td><pre>&quot;/api/v1/67130500109/customers/31&quot;</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;สร้าง customers&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน 201 + Location + DTO; order ใช้ seed customer จึงไม่ขึ้นกับ customer POST&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 201,
+      &quot;actual&quot;: 201,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.name&quot;,
+      &quot;expected&quot;: &quot;Smoke Buyer&quot;,
+      &quot;actual&quot;: &quot;Smoke Buyer&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.email&quot;,
+      &quot;expected&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+      &quot;actual&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.phone&quot;,
+      &quot;expected&quot;: &quot;0812345678&quot;,
+      &quot;actual&quot;: &quot;0812345678&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.address&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Location path ตรงกับ id ที่สร้าง&quot;,
+      &quot;expected&quot;: &quot;/api/v1/67130500109/customers/31&quot;,
+      &quot;actual&quot;: &quot;/api/v1/67130500109/customers/31&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers&quot;,
+  &quot;requestBody&quot;: {
+    &quot;name&quot;: &quot;Smoke Buyer&quot;,
+    &quot;email&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+    &quot;phone&quot;: &quot;0812345678&quot;,
+    &quot;address&quot;: null
+  },
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 201,
+  &quot;responseHeaders&quot;: {
+    &quot;Location&quot;: &quot;http://localhost:18080/api/v1/67130500109/customers/31&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 31,
+    &quot;name&quot;: &quot;Smoke Buyer&quot;,
+    &quot;email&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+    &quot;phone&quot;: &quot;0812345678&quot;,
+    &quot;address&quot;: null
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:31,\&quot;name\&quot;:\&quot;Smoke Buyer\&quot;,\&quot;email\&quot;:\&quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test\&quot;,\&quot;phone\&quot;:\&quot;0812345678\&quot;,\&quot;address\&quot;:null}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — อ่านข้อมูลที่เพิ่งสร้าง customers [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/customers/31</code></p><p>แนวทางตรวจ: ตรวจข้อมูลที่บันทึกผ่าน GET จริง</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer DTO fields</td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td><pre>[
+  &quot;address&quot;,
+  &quot;email&quot;,
+  &quot;id&quot;,
+  &quot;name&quot;,
+  &quot;phone&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Customer.name</td><td><pre>&quot;Smoke Buyer&quot;</pre></td><td><pre>&quot;Smoke Buyer&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.email</td><td><pre>&quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;</pre></td><td><pre>&quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.phone</td><td><pre>&quot;0812345678&quot;</pre></td><td><pre>&quot;0812345678&quot;</pre></td><td>ผ่าน</td></tr><tr><td>Customer.address</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;อ่านข้อมูลที่เพิ่งสร้าง customers&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;ตรวจข้อมูลที่บันทึกผ่าน GET จริง&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;address&quot;,
+        &quot;email&quot;,
+        &quot;id&quot;,
+        &quot;name&quot;,
+        &quot;phone&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.name&quot;,
+      &quot;expected&quot;: &quot;Smoke Buyer&quot;,
+      &quot;actual&quot;: &quot;Smoke Buyer&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.email&quot;,
+      &quot;expected&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+      &quot;actual&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.phone&quot;,
+      &quot;expected&quot;: &quot;0812345678&quot;,
+      &quot;actual&quot;: &quot;0812345678&quot;,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Customer.address&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/customers/31&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 31,
+    &quot;name&quot;: &quot;Smoke Buyer&quot;,
+    &quot;email&quot;: &quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test&quot;,
+    &quot;phone&quot;: &quot;0812345678&quot;,
+    &quot;address&quot;: null
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:31,\&quot;name\&quot;:\&quot;Smoke Buyer\&quot;,\&quot;email\&quot;:\&quot;smoke-7707ef6a36554cf7bb72058710e237b8@example.test\&quot;,\&quot;phone\&quot;:\&quot;0812345678\&quot;,\&quot;address\&quot;:null}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — สร้าง orders [1/1 คะแนน]</summary><p><code>POST /api/v1/67130500109/orders</code></p><p>แนวทางตรวจ: คืน 201 + Location + DTO; order ใช้ seed customer จึงไม่ขึ้นกับ customer POST</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>201</pre></td><td><pre>201</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order DTO fields</td><td><pre>[
+  &quot;customer&quot;,
+  &quot;id&quot;,
+  &quot;items&quot;,
+  &quot;total&quot;
+]</pre></td><td><pre>[
+  &quot;customer&quot;,
+  &quot;id&quot;,
+  &quot;items&quot;,
+  &quot;total&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>Order.id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order.items ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order.total เป็นตัวเลข</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Location path ตรงกับ id ที่สร้าง</td><td><pre>&quot;/api/v1/67130500109/orders/7&quot;</pre></td><td><pre>&quot;/api/v1/67130500109/orders/7&quot;</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;สร้าง orders&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;คืน 201 + Location + DTO; order ใช้ seed customer จึงไม่ขึ้นกับ customer POST&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 201,
+      &quot;actual&quot;: 201,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;customer&quot;,
+        &quot;id&quot;,
+        &quot;items&quot;,
+        &quot;total&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;customer&quot;,
+        &quot;id&quot;,
+        &quot;items&quot;,
+        &quot;total&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.items ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.total เป็นตัวเลข&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Location path ตรงกับ id ที่สร้าง&quot;,
+      &quot;expected&quot;: &quot;/api/v1/67130500109/orders/7&quot;,
+      &quot;actual&quot;: &quot;/api/v1/67130500109/orders/7&quot;,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;POST&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/orders&quot;,
+  &quot;requestBody&quot;: {
+    &quot;customerId&quot;: 1,
+    &quot;items&quot;: [
+      {
+        &quot;productId&quot;: 1,
+        &quot;quantity&quot;: 2
+      },
+      {
+        &quot;productId&quot;: 8,
+        &quot;quantity&quot;: 3
+      }
+    ]
+  },
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 201,
+  &quot;responseHeaders&quot;: {
+    &quot;Location&quot;: &quot;http://localhost:18080/api/v1/67130500109/orders/7&quot;,
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 7,
+    &quot;customer&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Customer 01&quot;,
+      &quot;email&quot;: &quot;customer01@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000001&quot;,
+      &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: 13,
+        &quot;productId&quot;: 1,
+        &quot;sku&quot;: &quot;PHONE-001&quot;,
+        &quot;name&quot;: &quot;Demo Mobile 01&quot;,
+        &quot;brand&quot;: &quot;Samsung&quot;,
+        &quot;quantity&quot;: 2,
+        &quot;unitPrice&quot;: 19990.0,
+        &quot;lineTotal&quot;: 39980.0
+      },
+      {
+        &quot;id&quot;: 14,
+        &quot;productId&quot;: 8,
+        &quot;sku&quot;: &quot;PHONE-008&quot;,
+        &quot;name&quot;: &quot;Demo Mobile 08&quot;,
+        &quot;brand&quot;: &quot;Apple&quot;,
+        &quot;quantity&quot;: 3,
+        &quot;unitPrice&quot;: 0.1,
+        &quot;lineTotal&quot;: 0.3
+      }
+    ],
+    &quot;total&quot;: 39980.3
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:7,\&quot;customer\&quot;:{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},\&quot;items\&quot;:[{\&quot;id\&quot;:13,\&quot;productId\&quot;:1,\&quot;sku\&quot;:\&quot;PHONE-001\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 01\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:19990.00,\&quot;lineTotal\&quot;:39980.00},{\&quot;id\&quot;:14,\&quot;productId\&quot;:8,\&quot;sku\&quot;:\&quot;PHONE-008\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 08\&quot;,\&quot;brand\&quot;:\&quot;Apple\&quot;,\&quot;quantity\&quot;:3,\&quot;unitPrice\&quot;:0.10,\&quot;lineTotal\&quot;:0.30}],\&quot;total\&quot;:39980.30}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><details open class="PASS"><summary>PASS — อ่านข้อมูลที่เพิ่งสร้าง orders [1/1 คะแนน]</summary><p><code>GET /api/v1/67130500109/orders/7</code></p><p>แนวทางตรวจ: ตรวจข้อมูลที่บันทึกผ่าน GET จริง</p><table><thead><tr><th>สิ่งที่ตรวจ / สาเหตุ</th><th>Expected</th><th>Actual</th><th>ผล</th></tr></thead><tbody><tr><td>HTTP status</td><td><pre>200</pre></td><td><pre>200</pre></td><td>ผ่าน</td></tr><tr><td>Response เป็น JSON ที่อ่านได้</td><td><pre>null</pre></td><td><pre>null</pre></td><td>ผ่าน</td></tr><tr><td>Content-Type เป็น application/json</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order DTO fields</td><td><pre>[
+  &quot;customer&quot;,
+  &quot;id&quot;,
+  &quot;items&quot;,
+  &quot;total&quot;
+]</pre></td><td><pre>[
+  &quot;customer&quot;,
+  &quot;id&quot;,
+  &quot;items&quot;,
+  &quot;total&quot;
+]</pre></td><td>ผ่าน</td></tr><tr><td>Order.id เป็น positive integer</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order.items ไม่ว่าง</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr><tr><td>Order.total เป็นตัวเลข</td><td><pre>true</pre></td><td><pre>true</pre></td><td>ผ่าน</td></tr></tbody></table><details><summary>Request / Response แบบละเอียด</summary><pre>{
+  &quot;title&quot;: &quot;อ่านข้อมูลที่เพิ่งสร้าง orders&quot;,
+  &quot;result&quot;: &quot;PASS&quot;,
+  &quot;hint&quot;: &quot;ตรวจข้อมูลที่บันทึกผ่าน GET จริง&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;check&quot;: &quot;HTTP status&quot;,
+      &quot;expected&quot;: 200,
+      &quot;actual&quot;: 200,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Response เป็น JSON ที่อ่านได้&quot;,
+      &quot;expected&quot;: null,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Content-Type เป็น application/json&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order DTO fields&quot;,
+      &quot;expected&quot;: [
+        &quot;customer&quot;,
+        &quot;id&quot;,
+        &quot;items&quot;,
+        &quot;total&quot;
+      ],
+      &quot;actual&quot;: [
+        &quot;customer&quot;,
+        &quot;id&quot;,
+        &quot;items&quot;,
+        &quot;total&quot;
+      ],
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.id เป็น positive integer&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.items ไม่ว่าง&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    },
+    {
+      &quot;check&quot;: &quot;Order.total เป็นตัวเลข&quot;,
+      &quot;expected&quot;: true,
+      &quot;actual&quot;: true,
+      &quot;passed&quot;: true
+    }
+  ],
+  &quot;score&quot;: 1,
+  &quot;maxScore&quot;: 1,
+  &quot;method&quot;: &quot;GET&quot;,
+  &quot;endpoint&quot;: &quot;/api/v1/67130500109/orders/7&quot;,
+  &quot;requestBody&quot;: null,
+  &quot;requestHeaders&quot;: {
+    &quot;Accept&quot;: &quot;application/json&quot;
+  },
+  &quot;status&quot;: 200,
+  &quot;responseHeaders&quot;: {
+    &quot;Content-Type&quot;: &quot;application/json&quot;,
+    &quot;Transfer-Encoding&quot;: &quot;chunked&quot;,
+    &quot;Date&quot;: &quot;Tue, 01 Dec 2026 09:10:00 GMT&quot;,
+    &quot;Connection&quot;: &quot;close&quot;
+  },
+  &quot;responseBody&quot;: {
+    &quot;id&quot;: 7,
+    &quot;customer&quot;: {
+      &quot;id&quot;: 1,
+      &quot;name&quot;: &quot;Customer 01&quot;,
+      &quot;email&quot;: &quot;customer01@example.test&quot;,
+      &quot;phone&quot;: &quot;0800000001&quot;,
+      &quot;address&quot;: &quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯&quot;
+    },
+    &quot;items&quot;: [
+      {
+        &quot;id&quot;: 13,
+        &quot;productId&quot;: 1,
+        &quot;sku&quot;: &quot;PHONE-001&quot;,
+        &quot;name&quot;: &quot;Demo Mobile 01&quot;,
+        &quot;brand&quot;: &quot;Samsung&quot;,
+        &quot;quantity&quot;: 2,
+        &quot;unitPrice&quot;: 19990.0,
+        &quot;lineTotal&quot;: 39980.0
+      },
+      {
+        &quot;id&quot;: 14,
+        &quot;productId&quot;: 8,
+        &quot;sku&quot;: &quot;PHONE-008&quot;,
+        &quot;name&quot;: &quot;Demo Mobile 08&quot;,
+        &quot;brand&quot;: &quot;Apple&quot;,
+        &quot;quantity&quot;: 3,
+        &quot;unitPrice&quot;: 0.1,
+        &quot;lineTotal&quot;: 0.3
+      }
+    ],
+    &quot;total&quot;: 39980.3
+  },
+  &quot;rawBody&quot;: &quot;{\&quot;id\&quot;:7,\&quot;customer\&quot;:{\&quot;id\&quot;:1,\&quot;name\&quot;:\&quot;Customer 01\&quot;,\&quot;email\&quot;:\&quot;customer01@example.test\&quot;,\&quot;phone\&quot;:\&quot;0800000001\&quot;,\&quot;address\&quot;:\&quot;1 à¸–à¸™à¸™à¸•à¸±à¸§à¸­à¸¢à¹ˆà¸²à¸‡ à¸�à¸£à¸¸à¸‡à¹€à¸—à¸žà¸¯\&quot;},\&quot;items\&quot;:[{\&quot;id\&quot;:13,\&quot;productId\&quot;:1,\&quot;sku\&quot;:\&quot;PHONE-001\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 01\&quot;,\&quot;brand\&quot;:\&quot;Samsung\&quot;,\&quot;quantity\&quot;:2,\&quot;unitPrice\&quot;:19990.00,\&quot;lineTotal\&quot;:39980.00},{\&quot;id\&quot;:14,\&quot;productId\&quot;:8,\&quot;sku\&quot;:\&quot;PHONE-008\&quot;,\&quot;name\&quot;:\&quot;Demo Mobile 08\&quot;,\&quot;brand\&quot;:\&quot;Apple\&quot;,\&quot;quantity\&quot;:3,\&quot;unitPrice\&quot;:0.10,\&quot;lineTotal\&quot;:0.30}],\&quot;total\&quot;:39980.30}&quot;,
+  &quot;transportError&quot;: null,
+  &quot;jsonError&quot;: null
+}</pre></details></details><p>รีสตาร์ต JVM เพื่อคืน seed ก่อนรันทดสอบรอบใหม่ รายงานนี้เปิดแบบ offline ได้</p></html>
