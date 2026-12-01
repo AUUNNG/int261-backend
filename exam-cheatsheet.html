@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INT261 Final Exam Cheat Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 p-6 max-w-5xl mx-auto space-y-5 text-sm">
+
+  <header class="border-b border-gray-200 pb-3">
+    <h1 class="text-2xl font-bold">INT261 Final Practical Cheat Sheet</h1>
+    <p class="text-gray-600">Resource Server (RSA256 Public Key) + Authorization + JPA Specification</p>
+  </header>
+
+  <!-- Tabs Navigation -->
+  <nav class="flex flex-wrap gap-2 border-b border-gray-200 pb-3" id="tabs">
+    <button onclick="showTab('tab-steps', this)" class="tab-btn px-3 py-1.5 rounded font-medium bg-gray-900 text-white">0. Step ทำข้อสอบ</button>
+    <button onclick="showTab('tab-analyze', this)" class="tab-btn px-3 py-1.5 rounded font-medium bg-white border border-gray-300 hover:bg-gray-100">1. วิเคราะห์ Token &amp; Key</button>
+    <button onclick="showTab('tab-security', this)" class="tab-btn px-3 py-1.5 rounded font-medium bg-white border border-gray-300 hover:bg-gray-100">2. Security &amp; Auth</button>
+    <button onclick="showTab('tab-spec', this)" class="tab-btn px-3 py-1.5 rounded font-medium bg-white border border-gray-300 hover:bg-gray-100">3. Data Filtering (Spec)</button>
+    <button onclick="showTab('tab-cli', this)" class="tab-btn px-3 py-1.5 rounded font-medium bg-white border border-gray-300 hover:bg-gray-100">4. คู่มือสคริปต์ (CLI)</button>
+    <button onclick="showTab('tab-logs', this)" class="tab-btn px-3 py-1.5 rounded font-medium bg-white border border-gray-300 hover:bg-gray-100">5. อ่าน Error Log</button>
+  </nav>
+
+  <!-- TAB 0: Exam Step-by-Step Playbook -->
+  <div id="tab-steps" class="tab-panel space-y-4">
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold text-indigo-700">Step 1: สำรวจโปรเจกต์ตั้งต้นที่ได้จากอาจารย์</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-gray-700">
+        <li>เปิด <code class="text-sky-700 font-semibold">pom.xml</code>: เช็กว่ามี <code class="text-emerald-700">spring-boot-starter-security</code>, <code class="text-emerald-700">oauth2-resource-server</code>, <code class="text-emerald-700">data-jpa</code>, <code class="text-emerald-700">webmvc</code> ครบไหม</li>
+        <li>เปิด <code class="text-sky-700 font-semibold">application.properties</code>: ดูว่าใช้ H2 หรือ MySQL, <code class="text-amber-700">ddl-auto</code> เป็นอะไร (ถ้า <code class="text-rose-600 font-semibold">validate</code> ห้ามแก้ชื่อตาราง/คอลัมน์ใน Entity มั่ว)</li>
+        <li>เปิด <code class="text-sky-700 font-semibold">schema.sql</code> (ถ้ามี): ดูว่าชื่อคอลัมน์เป็น <code class="text-purple-700">camelCase</code> (เช่น <code>productCode</code>) หรือ <code class="text-purple-700">snake_case</code> — ถ้าเป็น <code>camelCase</code> ต้องเพิ่ม <code class="text-emerald-700">spring.jpa.hibernate.naming.physical-strategy=org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl</code></li>
+        <li>จดชื่อ <code class="text-amber-700 font-semibold">package</code> หลักของโปรเจกต์ไว้ (เช่น <code>sit.int261.finalexam</code>)</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold text-sky-700">Step 2: วิเคราะห์ Public Key และ Token ตัวอย่าง</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-gray-700">
+        <li>เอา <strong class="text-gray-900">Public Key</strong> ที่อาจารย์ให้ไปวางใน <strong class="text-indigo-600">Tab 1B</strong> -> ก๊อปค่าไปใส่ <code class="text-sky-700">application.properties</code> (ถ้าเป็น <code>.pem</code> ให้วางไฟล์ใน <code>src/main/resources/</code>) หรือเปิด <code class="text-amber-700">@Bean JwtDecoder</code> ใน <code>SecurityConfig</code> (ถ้าเป็น Base64/JWK)</li>
+        <li>เอา <strong class="text-gray-900">Token ตัวอย่าง</strong> (จากโจทย์หรือไฟล์ Test) ไปวางใน <strong class="text-indigo-600">Tab 1A</strong> -> ดูชื่อ field ของสิทธิ์ (<code class="text-emerald-700">roles</code>, <code class="text-emerald-700">role</code>, <code class="text-emerald-700">authorities</code>, <code class="text-emerald-700">scope</code>) และดู field ของผู้ใช้ (<code class="text-purple-700">sub</code>, <code class="text-purple-700">uid</code>, <code class="text-purple-700">customerNumber</code>)</li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold text-emerald-700">Step 3: ตั้งค่า Authentication &amp; Authorization (<code>SecurityConfig.java</code>)</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-gray-700">
+        <li>ก๊อป <code class="text-sky-700 font-semibold">SecurityConfig.java</code> จาก <code>m3</code> ไปวางในโฟลเดอร์ <code>configs/</code> แล้วแก้ <code class="text-amber-700">package ...;</code> บรรทัดแรก</li>
+        <li>แก้เฉพาะ <code class="text-emerald-700 font-semibold">.authorizeHttpRequests(...)</code> ตามตารางสิทธิ์ของโจทย์ (เอา URL เจาะจงไว้บน เอา URL กว้างไว้ล่าง ปิดท้ายด้วย <code class="text-purple-700">.anyRequest().authenticated()</code> หรือ <code class="text-rose-600">.denyAll()</code>)</li>
+        <li>เช็ก <code class="text-amber-700">hasRole("ADMIN")</code> vs <code class="text-emerald-700">hasAuthority("product:read")</code> ให้ตรงกับคำใน Token</li>
+        <li>ถ้าโจทย์มีเงื่อนไข <strong class="text-rose-700">"เจ้าของข้อมูลหรือ ADMIN เท่านั้น"</strong> -> ใช้ Pattern ใน <strong class="text-indigo-600">Tab 2C</strong> หรือกรองใน Service แบบ <code>OrderService</code></li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold text-amber-700">Step 4: ทำ Data Filtering + Pagination</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-gray-700">
+        <li>เปิด Repository ของ Entity ที่ต้อง filter แล้วเติม <code class="text-sky-700 font-semibold">, JpaSpecificationExecutor&lt;Entity&gt;</code></li>
+        <li>รัน <code class="text-emerald-700 font-semibold">py gen_spec.py &lt;path-to-Entity.java&gt;</code> (ดู <strong class="text-indigo-600">Tab 4</strong>) เพื่อสร้าง <code>QueryDto</code> + <code>Specifications</code> แล้วลบ field ที่โจทย์ไม่ได้ให้กรองออก</li>
+        <li>ถ้าต้อง <strong class="text-purple-700">JOIN</strong> ตารางอื่น, กรอง <strong class="text-purple-700">IN</strong> (หลายค่า), หรือช่วงวันที่ <code class="text-sky-700">LocalDate</code> -> ดูตัวอย่างใน <strong class="text-indigo-600">Tab 3B</strong></li>
+        <li>เช็ก <code class="text-sky-700">Controller</code>: รับ <code class="text-amber-700">@ModelAttribute QueryDto</code> + <code class="text-amber-700">@PageableDefault Pageable</code> และใส่ <code class="text-amber-700">@EnableSpringDataWebSupport(pageSerializationMode = VIA_DTO)</code> ที่คลาส <code>Application</code></li>
+        <li>ถ้าโจทย์มีเงื่อนไข <code class="text-rose-600">min &gt; max</code> หรือ <code class="text-rose-600">startDate &gt; endDate</code> ให้โยน <code class="text-rose-600 font-semibold">400 Bad Request</code> และเช็ก <code>GlobalExceptionHandler</code></li>
+      </ul>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold text-rose-700">Step 5: รันและเช็กความเรียบร้อยก่อนส่ง</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-gray-700">
+        <li>รันโปรเจกต์ใน IntelliJ -> ถ้ายิงแล้วพัง <code class="text-purple-700 font-bold">500</code> ให้ดู <strong class="text-indigo-600">Tab 5</strong> (เลื่อนหา <code class="text-rose-600 font-semibold">Caused by:</code> ตัวล่างสุด)</li>
+        <li>เช็กให้ครบ 4 เคส: <strong class="text-amber-700">ไม่ส่ง Token (401)</strong>, <strong class="text-rose-700">ส่ง Role ผิด (403)</strong>, <strong class="text-emerald-700">ส่ง Role ถูก (200)</strong>, และ <strong class="text-sky-700">Filter + Pagination (<code class="text-sky-700">?page=0&amp;size=5&amp;sort=...</code>)</strong></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- TAB 1: Token & Key Analyzer (Offline in Browser) -->
+  <div id="tab-analyze" class="tab-panel hidden space-y-5">
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold">1A. วิเคราะห์ JWT Token (แกะ Payload + สร้างโค้ด Converter)</h2>
+      <p class="text-gray-600">วาง Token ตัวอย่างจากอาจารย์หรือตัว Test เพื่อดู Payload และโค้ด Java ที่ตรงกัน:</p>
+      <textarea id="jwtInput" rows="3" class="w-full border border-gray-300 rounded p-2 font-mono text-xs"
+        placeholder="วาง Bearer Token ที่นี่..."></textarea>
+      <div class="flex gap-2">
+        <button onclick="decodeJwt()" class="px-3 py-1.5 bg-gray-900 text-white rounded text-xs">Decode &amp; Generate Java</button>
+        <button onclick="copyEl('jwtJavaOutput')" class="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded text-xs">Copy Java</button>
+      </div>
+      <pre id="jwtOutput" class="bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">Payload JSON จะแสดงที่นี่...</pre>
+      <pre id="jwtJavaOutput" class="bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">โค้ด jwtAuthenticationConverter() ที่ตรงกับ Token จะแสดงที่นี่...</pre>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold">1B. วิเคราะห์ Public Key (แปลงเป็น Properties / JwtDecoder)</h2>
+      <p class="text-gray-600">วาง Public Key ที่อาจารย์ให้มา (รองรับ <code>.pem</code>, <code>JWK JSON</code>, <code>JWKS</code>, <code>URL</code>, <code>Base64</code>):</p>
+      <textarea id="keyInput" rows="4" class="w-full border border-gray-300 rounded p-2 font-mono text-xs"
+        placeholder="-----BEGIN PUBLIC KEY----- ... หรือ {&quot;kty&quot;:&quot;RSA&quot;,...} หรือ http://..."></textarea>
+      <div class="flex gap-2">
+        <button onclick="analyzeKey()" class="px-3 py-1.5 bg-gray-900 text-white rounded text-xs">Analyze Public Key</button>
+        <button onclick="copyEl('keyOutput')" class="px-3 py-1.5 bg-gray-200 hover:bg-gray-300 text-gray-800 rounded text-xs">Copy Result</button>
+      </div>
+      <pre id="keyOutput" class="bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">ผลลัพธ์ config / @Bean JwtDecoder จะแสดงที่นี่...</pre>
+    </section>
+  </div>
+
+  <!-- TAB 2: Security & Auth -->
+  <div id="tab-security" class="tab-panel hidden space-y-5">
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">2A. <code>SecurityFilterChain</code> (อิงจาก <code>simple-api</code> ในคลาส)</h2>
+        <button onclick="copyEl('code-2a')" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs">Copy</button>
+      </div>
+      <pre id="code-2a" class="code-hl bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+public class SecurityConfig {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        return http
+                .headers(h -&gt; h.frameOptions(f -&gt; f.sameOrigin())) // สำหรับ H2 Console
+                .csrf(csrf -&gt; csrf.disable())
+                .sessionManagement(s -&gt; s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -&gt; auth
+                        .requestMatchers("/h2-console/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/products/**").permitAll() // หรือ .authenticated()
+                        .requestMatchers(HttpMethod.POST, "/api/products/**").hasRole("ADMIN") // หรือ .hasAuthority("...")
+                        .anyRequest().authenticated())
+                .oauth2ResourceServer(oauth2 -&gt; oauth2
+                        .jwt(jwt -&gt; jwt.jwtAuthenticationConverter(jwtAuthenticationConverter())))
+                .build();
+    }
+}</pre>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">2B. สไตล์อาจารย์ในคลาส (<code>simple-api</code>): <code>hasAuthority</code> vs <code>hasRole</code></h2>
+        <button onclick="copyEl('code-2b')" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs">Copy</button>
+      </div>
+      <ul class="list-disc pl-5 space-y-1 text-gray-700">
+        <li><code>.hasAuthority("product:read")</code> -&gt; เช็กค่าใน JWT ตรง ๆ <strong>ไม่ต้องเติม <code>ROLE_</code></strong></li>
+        <li><code>.hasRole("ADMIN")</code> -&gt; Spring เติม <code>ROLE_</code> ให้อัตโนมัติ ดังนั้น Converter <strong>ต้องคืน <code>ROLE_ADMIN</code></strong></li>
+      </ul>
+      <pre id="code-2b" class="code-hl bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">// แบบ simple-api ในคลาส (authorities เป็น List&lt;Map&gt; และใช้ hasAuthority ตรง ๆ)
+List&lt;Map&lt;String, Object&gt;&gt; entries = jwt.getClaim("authorities");
+if (entries == null) return List.of();
+return entries.stream()
+        .map(e -&gt; (String) e.get("role"))
+        .filter(Objects::nonNull)
+        .filter(v -&gt; !v.isBlank())
+        .map(v -&gt; (GrantedAuthority) new SimpleGrantedAuthority(v))
+        .toList();</pre>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">2C. เช็ก Ownership (เจ้าของข้อมูลหรือ ADMIN เท่านั้น)</h2>
+        <button onclick="copyEl('code-2c')" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs">Copy</button>
+      </div>
+      <pre id="code-2c" class="code-hl bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">// รับ Authentication auth ใน Controller หรือ Service
+boolean isAdmin = auth.getAuthorities().stream()
+        .anyMatch(a -&gt; a.getAuthority().equals("ROLE_ADMIN"));
+boolean isOwner = auth.getName().equals(entity.getOwnerUsername());
+
+if (!isAdmin && !isOwner) {
+    throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Not allowed");
+}</pre>
+    </section>
+  </div>
+
+  <!-- TAB 3: Data Filtering (JPA Specification) -->
+  <div id="tab-spec" class="tab-panel hidden space-y-5">
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">3A. Repository &amp; Controller</h2>
+        <button onclick="copyEl('code-3a')" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs">Copy</button>
+      </div>
+      <pre id="code-3a" class="code-hl bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">// Repository: ต้อง extends JpaSpecificationExecutor&lt;Entity&gt;
+public interface ProductRepository
+        extends JpaRepository&lt;Product, String&gt;, JpaSpecificationExecutor&lt;Product&gt; {}
+
+// Controller: รับ @ModelAttribute DTO + Pageable
+@GetMapping
+public Page&lt;Product&gt; getProducts(
+        @ModelAttribute ProductQueryDto filter,
+        @PageableDefault(size = 10, sort = "productName") Pageable pageable) {
+    return productService.findAll(filter, pageable);
+}</pre>
+    </section>
+
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-bold">3B. Specification Patterns (Spring Boot 4 Null-Safe)</h2>
+        <button onclick="copyEl('code-3b')" class="px-2.5 py-1 bg-gray-200 hover:bg-gray-300 rounded text-xs">Copy</button>
+      </div>
+      <pre id="code-3b" class="code-hl bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto">// รวมหลายเงื่อนไขแบบกัน null (ห้ามส่ง null เข้า Specification.allOf ตรง ๆ ใน Spring Data JPA 4)
+return Stream.of(spec1, spec2, spec3)
+        .filter(Objects::nonNull)
+        .reduce(Specification.unrestricted(), Specification::and);
+
+// 1. LIKE (ไม่สนตัวพิมพ์เล็ก/ใหญ่)
+cb.like(cb.lower(root.get("productName")), "%" + kw.trim().toLowerCase() + "%")
+
+// 2. Between / Min-Max (ตัวเลข หรือ LocalDate)
+if (min != null && max != null) return cb.between(root.get("buyPrice"), min, max);
+if (min != null) return cb.greaterThanOrEqualTo(root.get("buyPrice"), min);
+return cb.lessThanOrEqualTo(root.get("buyPrice"), max);
+
+// 3. JOIN ตารางอื่น (เช่น product.productLine.name)
+cb.equal(root.join("category").get("name"), categoryName)
+
+// 4. IN (หลายค่า List&lt;String&gt;)
+root.get("status").in(statuses)</pre>
+    </section>
+  </div>
+
+  <!-- TAB 4: CLI Scripts Guide -->
+  <div id="tab-cli" class="tab-panel hidden space-y-5">
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold">4. คู่มือการใช้สคริปต์ในโฟลเดอร์โปรเจกต์</h2>
+      <div class="space-y-3">
+        <div>
+          <h3 class="font-semibold">1) <code>analyze_token.py</code> — แกะ JWT Token และพ่นโค้ด Java</h3>
+          <pre class="bg-zinc-900 text-emerald-300 rounded p-2 font-mono text-xs overflow-x-auto">py analyze_token.py "eyJhbGciOiJSUzI1NiIs..."</pre>
+        </div>
+        <div>
+          <h3 class="font-semibold">2) <code>analyze_key.py</code> — วิเคราะห์ Public Key (.pem / JWK / Base64 / URL)</h3>
+          <pre class="bg-zinc-900 text-emerald-300 rounded p-2 font-mono text-xs overflow-x-auto">py analyze_key.py path\to\public.pem</pre>
+        </div>
+        <div>
+          <h3 class="font-semibold">3) <code>gen_spec.py</code> — อ่านไฟล์ Entity.java แล้วสร้าง QueryDto + Specifications</h3>
+          <pre class="bg-zinc-900 text-emerald-300 rounded p-2 font-mono text-xs overflow-x-auto">py gen_spec.py m3\src\main\java\sit\int261\m3\products\Product.java</pre>
+        </div>
+        <div>
+          <h3 class="font-semibold">4) <code>m3/tools/GenToken.java</code> — เสก RS256 Token จำลองไว้ยิงเทสต์</h3>
+          <pre class="bg-zinc-900 text-emerald-300 rounded p-2 font-mono text-xs overflow-x-auto">&amp; "C:\Users\aungm\.jdks\ms-21.0.12.1\bin\java.exe" m3/tools/GenToken.java boss ADMIN</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- TAB 5: Reading Error Logs -->
+  <div id="tab-logs" class="tab-panel hidden space-y-5">
+    <section class="bg-white border border-gray-200 rounded p-4 space-y-3">
+      <h2 class="text-lg font-bold">5. วิธีอ่าน Error Log ใน IntelliJ ให้เจอจุดพังใน 5 วินาที</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-gray-800">
+        <li><strong>ข้ามบรรทัดแรกยาว ๆ</strong> (<code>C:\...\java.exe -classpath ...</code>) — นั่นแค่คำสั่งเปิดโปรแกรม</li>
+        <li><strong>เลื่อนลงล่างสุด หา <code>Caused by:</code> ตัวสุดท้าย</strong> — Spring ห่อ Error หลายชั้น ตัวล่างสุดคือสาเหตุจริง</li>
+        <li><strong>หาชื่อ Package ของเรา</strong> (เช่น <code>at sit.int261.m3... (ProductSpecifications.java:47)</code>) แล้ว <strong>คลิกที่ลิงก์สีน้ำเงินใน IntelliJ</strong> เพื่อกระโดดไปบรรทัดที่พังทันที</li>
+      </ol>
+      <div class="bg-gray-100 border border-gray-200 rounded p-3 text-xs space-y-1">
+        <p><strong>401 Unauthorized:</strong> ยังไม่ส่ง Token / Token หมดอายุ / Public Key ไม่ตรง</p>
+        <p><strong>403 Forbidden:</strong> Token ผ่านแล้ว แต่ Role ใน <code>jwtAuthenticationConverter()</code> ไม่ตรงกับ <code>SecurityConfig</code></p>
+        <p><strong>500 Internal Server Error:</strong> โค้ดใน Controller / Service / SQL พัง — ดูที่ <code>Caused by:</code> ตัวล่างสุด</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function highlightCode(raw) {
+      const esc = raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const tokenRe = /(\/\/[^\n]*)|("(?:\\.|[^"\\])*")|(@[A-Za-z_]\w*)|\b(public|private|static|return|if|else|new|throw|class|interface|extends|boolean|void|throws|null|true|false)\b|\b(String|List|Map|Collection|Optional|Objects|Stream|Arrays|BigDecimal|LocalDate|Configuration|SecurityFilterChain|HttpSecurity|JwtAuthenticationConverter|JwtDecoder|NimbusJwtDecoder|RSAPublicKey|GrantedAuthority|SimpleGrantedAuthority|Authentication|ResponseStatusException|HttpStatus|HttpMethod|SessionCreationPolicy|Specification|Page|Pageable|Product|ProductQueryDto|ProductRepository|JpaRepository|JpaSpecificationExecutor)\b/g;
+      return esc.replace(tokenRe, (m, cmt, str, ann, kw, typ) => {
+        if (cmt) return `<span class="text-zinc-400 italic">${cmt}</span>`;
+        if (str) return `<span class="text-emerald-300">${str}</span>`;
+        if (ann) return `<span class="text-amber-300">${ann}</span>`;
+        if (kw)  return `<span class="text-pink-400 font-semibold">${kw}</span>`;
+        if (typ) return `<span class="text-sky-300">${typ}</span>`;
+        return m;
+      });
+    }
+
+    document.querySelectorAll('.code-hl').forEach(el => {
+      el.innerHTML = highlightCode(el.textContent);
+    });
+
+    function showTab(panelId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(panelId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-gray-900', 'text-white');
+        b.classList.add('bg-white', 'border', 'border-gray-300');
+      });
+      btn.classList.add('bg-gray-900', 'text-white');
+      btn.classList.remove('bg-white', 'border', 'border-gray-300');
+    }
+
+    function copyEl(id) {
+      navigator.clipboard.writeText(document.getElementById(id).textContent);
+    }
+
+    function decodeJwt() {
+      const raw = document.getElementById('jwtInput').value.trim().replace(/^Bearer\s+/i, '');
+      const out = document.getElementById('jwtOutput');
+      const javaOut = document.getElementById('jwtJavaOutput');
+      try {
+        const parts = raw.split('.');
+        if (parts.length < 2) throw new Error('รูปแบบ JWT ไม่ถูกต้อง');
+        const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+        const json = decodeURIComponent(atob(base64).split('').map(c =>
+          '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)
+        ).join(''));
+        const obj = JSON.parse(json);
+        out.innerHTML = highlightCode(JSON.stringify(obj, null, 2));
+        javaOut.innerHTML = highlightCode(suggestConverter(obj));
+      } catch (e) {
+        out.textContent = 'Error: ' + e.message;
+        javaOut.textContent = '';
+      }
+    }
+
+    function suggestConverter(p) {
+      if (Array.isArray(p.roles)) {
+        return `// Detected: "roles" as List<String>\n@Bean\npublic JwtAuthenticationConverter jwtAuthenticationConverter() {\n    JwtAuthenticationConverter converter = new JwtAuthenticationConverter();\n    converter.setJwtGrantedAuthoritiesConverter(jwt -> {\n        Collection<String> roles = jwt.getClaimAsStringList("roles");\n        if (roles == null) return List.of();\n        return roles.stream()\n                .map(r -> r.startsWith("ROLE_") ? r : "ROLE_" + r)\n                .map(SimpleGrantedAuthority::new)\n                .map(GrantedAuthority.class::cast)\n                .toList();\n    });\n    return converter;\n}`;
+      }
+      if (typeof p.roles === 'string' || typeof p.role === 'string') {
+        const key = typeof p.roles === 'string' ? 'roles' : 'role';
+        return `// Detected: "${key}" as String\n@Bean\npublic JwtAuthenticationConverter jwtAuthenticationConverter() {\n    JwtAuthenticationConverter converter = new JwtAuthenticationConverter();\n    converter.setJwtGrantedAuthoritiesConverter(jwt -> {\n        String raw = jwt.getClaimAsString("${key}");\n        if (raw == null || raw.isBlank()) return List.of();\n        return Arrays.stream(raw.split(","))\n                .map(String::trim).filter(s -> !s.isEmpty())\n                .map(r -> r.startsWith("ROLE_") ? r : "ROLE_" + r)\n                .map(SimpleGrantedAuthority::new)\n                .map(GrantedAuthority.class::cast)\n                .toList();\n    });\n    return converter;\n}`;
+      }
+      if (Array.isArray(p.authorities) && p.authorities.length > 0) {
+        if (typeof p.authorities[0] === 'string') {
+          return `// Detected: "authorities" as List<String>\n@Bean\npublic JwtAuthenticationConverter jwtAuthenticationConverter() {\n    JwtAuthenticationConverter converter = new JwtAuthenticationConverter();\n    converter.setJwtGrantedAuthoritiesConverter(jwt -> {\n        Collection<String> auths = jwt.getClaimAsStringList("authorities");\n        if (auths == null) return List.of();\n        return auths.stream()\n                .map(r -> r.startsWith("ROLE_") ? r : "ROLE_" + r)\n                .map(SimpleGrantedAuthority::new)\n                .map(GrantedAuthority.class::cast)\n                .toList();\n    });\n    return converter;\n}`;
+        }
+        const subKey = p.authorities[0].role ? 'role' : 'authority';
+        return `// Detected: "authorities" as List<Map> (key: "${subKey}")\n@Bean\npublic JwtAuthenticationConverter jwtAuthenticationConverter() {\n    JwtAuthenticationConverter converter = new JwtAuthenticationConverter();\n    converter.setJwtGrantedAuthoritiesConverter(jwt -> {\n        List<Map<String, Object>> entries = jwt.getClaim("authorities");\n        if (entries == null) return List.of();\n        return entries.stream()\n                .map(e -> (String) e.get("${subKey}"))\n                .filter(Objects::nonNull)\n                .map(r -> r.startsWith("ROLE_") ? r : "ROLE_" + r)\n                .map(SimpleGrantedAuthority::new)\n                .map(GrantedAuthority.class::cast)\n                .toList();\n    });\n    return converter;\n}`;
+      }
+      if (p.scope || p.scp) {
+        return '// Detected: standard "scope"/"scp" claim — Spring default works out of the box (prefix: SCOPE_)';
+      }
+      return '// No standard role claim detected. Keys: ' + Object.keys(p).join(', ');
+    }
+
+    function analyzeKey() {
+      const s = document.getElementById('keyInput').value.trim();
+      const out = document.getElementById('keyOutput');
+      if (!s) { out.textContent = 'กรุณาวาง Public Key หรือ URL ก่อนครับ'; return; }
+      if (s.startsWith('http://') || s.startsWith('https://')) {
+        out.innerHTML = highlightCode('// Detected: JWKS URL (ใส่ใน application.properties)\nspring.security.oauth2.resourceserver.jwt.jwk-set-uri=' + s + '\nspring.security.oauth2.resourceserver.jwt.jws-algorithms=RS256');
+        return;
+      }
+      if (s.includes('BEGIN PUBLIC KEY')) {
+        out.innerHTML = highlightCode('// Detected: PEM Public Key\n// 1. บันทึกเป็น src/main/resources/public.pem\n// 2. ใส่ใน application.properties:\nspring.security.oauth2.resourceserver.jwt.public-key-location=classpath:public.pem\nspring.security.oauth2.resourceserver.jwt.jws-algorithms=RS256');
+        return;
+      }
+      if (s.startsWith('{')) {
+        try {
+          const data = JSON.parse(s);
+          const jwkObj = (Array.isArray(data.keys) && data.keys.length > 0) ? data.keys[0] : data;
+          const escaped = JSON.stringify(jwkObj).replace(/"/g, '\\"');
+          out.innerHTML = highlightCode(`// Detected: JWK JSON (ใส่ใน SecurityConfig.java)\n@Bean\npublic JwtDecoder jwtDecoder() throws Exception {\n    String jwkJson = "${escaped}";\n    RSAPublicKey key = com.nimbusds.jose.jwk.RSAKey.parse(jwkJson).toRSAPublicKey();\n    return NimbusJwtDecoder.withPublicKey(key).build();\n}`);
+          return;
+        } catch (e) { /* fallthrough */ }
+      }
+      const cleaned = s.replace(/\s+/g, '');
+      out.innerHTML = highlightCode(`// Detected: Raw Base64 Public Key (ใส่ใน SecurityConfig.java)\n@Bean\npublic JwtDecoder jwtDecoder() throws Exception {\n    String base64Key = "${cleaned}";\n    byte[] decoded = java.util.Base64.getDecoder().decode(base64Key);\n    RSAPublicKey key = (RSAPublicKey) java.security.KeyFactory.getInstance("RSA")\n            .generatePublic(new java.security.spec.X509EncodedKeySpec(decoded));\n    return NimbusJwtDecoder.withPublicKey(key).build();\n}`);
+    }
+  </script>
+</body>
+</html>

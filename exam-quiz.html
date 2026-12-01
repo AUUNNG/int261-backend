@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INT261 Theory Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="exam-quiz-data.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 p-4 md:p-6 max-w-4xl mx-auto space-y-4 text-sm">
+
+  <header class="border-b border-gray-200 pb-3 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">INT261 Theory Quiz</h1>
+      <p class="text-gray-600">คลังข้อสอบ 120 ข้อ • โจทย์ภาษาอังกฤษ + เฉลยภาษาไทย • เลือก Tab แล้วเลื่อนทำลงมายาว ๆ ได้เลย</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="exam-cheatsheet.html" class="px-3 py-1.5 bg-white border border-gray-300 hover:bg-gray-100 rounded text-xs font-medium">เปิด Cheat Sheet ปฏิบัติ</a>
+    </div>
+  </header>
+
+  <!-- TOPIC TABS -->
+  <nav id="topicTabs" class="flex flex-wrap gap-2 border-b border-gray-200 pb-3"></nav>
+
+  <!-- CONTROLS BAR -->
+  <div class="sticky top-2 z-10 bg-white border border-gray-200 rounded p-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="topicTitle" class="font-bold text-gray-900">Pagination</span>
+      <span id="countText" class="text-xs px-2 py-0.5 rounded bg-gray-100 text-gray-700 font-medium">20 ข้อ</span>
+      <span id="scoreText" class="text-xs px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium">ถูก 0 / 0</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+        <input type="checkbox" id="optShuffleQ" onchange="reloadTab()" class="rounded border-gray-300" />
+        <span>สลับข้อ</span>
+      </label>
+      <label class="inline-flex items-center gap-1.5 cursor-pointer">
+        <input type="checkbox" id="optShuffleC" checked onchange="reloadTab()" class="rounded border-gray-300" />
+        <span>สลับช้อยส์</span>
+      </label>
+      <button onclick="reloadTab()" class="px-2.5 py-1 bg-white border border-gray-300 hover:bg-gray-100 rounded font-medium">เริ่มหมวดนี้ใหม่</button>
+      <button id="clearWrongBtn" onclick="clearWrongHistory()" class="hidden px-2.5 py-1 bg-white border border-rose-300 text-rose-700 hover:bg-rose-50 rounded font-medium">ล้างประวัติข้อผิด</button>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div id="emptyState" class="hidden bg-white border border-gray-200 rounded p-8 text-center text-gray-500">
+    ยังไม่มีข้อที่เคยตอบผิดครับ ลองทำหมวดอื่น ๆ ก่อนได้เลย!
+  </div>
+
+  <!-- ALL QUESTIONS LIST -->
+  <div id="questionsList" class="space-y-4"></div>
+
+  <script>
+    const STORAGE_KEY = "int261_wrong_ids";
+    const TOPIC_MAP = Object.fromEntries(window.QUIZ_TOPICS.map(t => [t.id, t]));
+    const LETTERS = ["A", "B", "C", "D"];
+
+    let activeTab = window.QUIZ_TOPICS[0].id;
+    let questions = [];
+    let answers = {}; // idx -> choiceIdx
+
+    function getWrongIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function markWrong(id, isCorrect) {
+      const set = new Set(getWrongIds());
+      if (isCorrect) set.delete(id);
+      else set.add(id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...set]));
+      renderTabs();
+    }
+
+    function clearWrongHistory() {
+      localStorage.removeItem(STORAGE_KEY);
+      selectTab(activeTab);
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestion(q, shuffleChoices) {
+      if (!shuffleChoices) {
+        return { ...q, displayChoices: q.choices, displayAnswer: q.answer };
+      }
+      const indexed = q.choices.map((text, idx) => ({ text, isCorrect: idx === q.answer }));
+      const mixed = shuffle(indexed);
+      return {
+        ...q,
+        displayChoices: mixed.map(x => x.text),
+        displayAnswer: mixed.findIndex(x => x.isCorrect)
+      };
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderInline(s) {
+      return escapeHtml(s)
+        .replace(/`([^`]+)`/g, '<code class="bg-gray-100 text-rose-700 px-1 py-0.5 rounded font-mono text-xs">$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-semibold text-gray-900">$1</strong>');
+    }
+
+    function renderRichText(raw) {
+      const parts = raw.split(/```(\w*)\n([\s\S]*?)```/g);
+      let html = "";
+      for (let i = 0; i < parts.length; i++) {
+        if (i % 3 === 0) {
+          const text = parts[i].trim();
+          if (text) {
+            html += text.split("\n").map(line => `<p>${renderInline(line)}</p>`).join("");
+          }
+        } else if (i % 3 === 2) {
+          html += `<pre class="bg-zinc-900 text-zinc-100 rounded p-3 font-mono text-xs overflow-x-auto my-2">${escapeHtml(parts[i].trim())}</pre>`;
+        }
+      }
+      return html;
+    }
+
+    function renderTabs() {
+      const wrongCount = getWrongIds().length;
+      const tabs = [
+        ...window.QUIZ_TOPICS.map(t => ({
+          id: t.id,
+          label: `${t.name} (${window.QUIZ_QUESTIONS.filter(q => q.topic === t.id).length})`
+        })),
+        { id: "all", label: `ทั้งหมด (${window.QUIZ_QUESTIONS.length})` },
+        { id: "wrong", label: `ข้อที่เคยผิด (${wrongCount})` }
+      ];
+
+      document.getElementById("topicTabs").innerHTML = tabs.map(t => {
+        const isActive = t.id === activeTab;
+        const cls = isActive
+          ? "px-3 py-1.5 rounded font-medium bg-gray-900 text-white text-xs"
+          : "px-3 py-1.5 rounded font-medium bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 text-xs";
+        return `<button onclick="selectTab('${t.id}')" class="${cls}">${t.label}</button>`;
+      }).join("");
+    }
+
+    function selectTab(tabId) {
+      activeTab = tabId;
+      reloadTab();
+    }
+
+    function updateScoreBar() {
+      const answeredCount = Object.keys(answers).length;
+      const correctCount = Object.entries(answers).filter(([i, a]) => a === questions[i].displayAnswer).length;
+      document.getElementById("countText").textContent = `${questions.length} ข้อ`;
+      document.getElementById("scoreText").textContent = `ถูก ${correctCount} / ${answeredCount}`;
+    }
+
+    function reloadTab() {
+      const shQ = document.getElementById("optShuffleQ").checked;
+      const shC = document.getElementById("optShuffleC").checked;
+
+      let pool;
+      if (activeTab === "all") {
+        pool = [...window.QUIZ_QUESTIONS];
+        document.getElementById("topicTitle").textContent = "ทั้งหมดทุกหัวข้อ";
+      } else if (activeTab === "wrong") {
+        const wrongSet = new Set(getWrongIds());
+        pool = window.QUIZ_QUESTIONS.filter(q => wrongSet.has(q.id));
+        document.getElementById("topicTitle").textContent = "ทวนข้อที่เคยตอบผิด";
+      } else {
+        pool = window.QUIZ_QUESTIONS.filter(q => q.topic === activeTab);
+        document.getElementById("topicTitle").textContent = TOPIC_MAP[activeTab]?.name || activeTab;
+      }
+
+      if (shQ) pool = shuffle(pool);
+      questions = pool.map(q => prepareQuestion(q, shC));
+      answers = {};
+
+      document.getElementById("clearWrongBtn").classList.toggle("hidden", activeTab !== "wrong");
+      renderTabs();
+      updateScoreBar();
+
+      const empty = questions.length === 0;
+      document.getElementById("emptyState").classList.toggle("hidden", !empty);
+      document.getElementById("questionsList").classList.toggle("hidden", empty);
+
+      if (!empty) {
+        renderAllQuestions();
+      } else {
+        document.getElementById("questionsList").innerHTML = "";
+      }
+    }
+
+    function buildQuestionCardHtml(q, idx) {
+      const userAns = answers[idx];
+      const diffCls = q.difficulty === "tricky"
+        ? "bg-rose-50 text-rose-700"
+        : q.difficulty === "medium"
+          ? "bg-amber-50 text-amber-800"
+          : "bg-emerald-50 text-emerald-700";
+
+      const choicesHtml = q.displayChoices.map((c, cIdx) => {
+        let cls = "w-full text-left border rounded p-3 flex items-start gap-2.5 transition ";
+        if (userAns !== undefined) {
+          if (cIdx === q.displayAnswer) {
+            cls += "bg-emerald-50 border-emerald-500 text-emerald-900 font-medium";
+          } else if (cIdx === userAns) {
+            cls += "bg-rose-50 border-rose-500 text-rose-900";
+          } else {
+            cls += "bg-gray-50 border-gray-200 text-gray-500";
+          }
+        } else {
+          cls += "bg-white border-gray-300 hover:bg-gray-50 text-gray-800";
+        }
+        return `
+          <button onclick="selectChoice(${idx}, ${cIdx})" class="${cls}">
+            <span class="shrink-0 w-6 h-6 rounded border text-xs font-bold flex items-center justify-center ${userAns === cIdx ? "border-current" : "border-gray-300 text-gray-600"}">${LETTERS[cIdx]}</span>
+            <span class="flex-1 leading-snug">${renderInline(c)}</span>
+          </button>
+        `;
+      }).join("");
+
+      let explainHtml = "";
+      if (userAns !== undefined) {
+        const ok = userAns === q.displayAnswer;
+        explainHtml = `
+          <div class="rounded border p-3.5 space-y-1.5 ${ok ? "bg-emerald-50 border-emerald-300" : "bg-rose-50 border-rose-300"}">
+            <div class="font-bold text-sm ${ok ? "text-emerald-800" : "text-rose-800"}">
+              ${ok ? `ถูกต้อง! (${LETTERS[q.displayAnswer]})` : `ผิด — คำตอบที่ถูกคือข้อ ${LETTERS[q.displayAnswer]}`}
+            </div>
+            <div class="text-gray-800 leading-relaxed">${renderRichText(q.explainTh)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-gray-900">ข้อ ${idx + 1}</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${TOPIC_MAP[q.topic]?.name || q.topic}</span>
+            <span class="px-2 py-0.5 rounded text-xs font-semibold ${diffCls}">${q.difficulty}</span>
+          </div>
+          <span class="text-xs text-gray-400 font-mono">#${q.id}</span>
+        </div>
+        <div class="text-base leading-relaxed text-gray-900 space-y-2">${renderRichText(q.question)}</div>
+        <div class="space-y-2">${choicesHtml}</div>
+        ${explainHtml}
+      `;
+    }
+
+    function renderAllQuestions() {
+      document.getElementById("questionsList").innerHTML = questions.map((q, idx) => `
+        <section id="q-card-${idx}" class="bg-white border border-gray-200 rounded p-5 space-y-3.5">
+          ${buildQuestionCardHtml(q, idx)}
+        </section>
+      `).join("");
+    }
+
+    function selectChoice(idx, choiceIdx) {
+      const q = questions[idx];
+      answers[idx] = choiceIdx;
+      markWrong(q.id, choiceIdx === q.displayAnswer);
+      updateScoreBar();
+      document.getElementById(`q-card-${idx}`).innerHTML = buildQuestionCardHtml(q, idx);
+    }
+
+    selectTab(activeTab);
+  </script>
+</body>
+</html>
